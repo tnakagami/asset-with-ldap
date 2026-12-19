@@ -57,7 +57,7 @@ INSTALLED_APPS = [
     'django_celery_results',
     'django_celery_beat',
     # apps
-    'account.apps.AccountConfig',
+    'account',
 ]
 
 MIDDLEWARE = [
@@ -154,14 +154,12 @@ USE_I18N = True
 
 USE_TZ = True
 
-#LOCALE_PATHS = (
-#    str(BASE_DIR / "account" / "locale"),
-#    str(BASE_DIR / "config" / "locale"),
-#    str(BASE_DIR / "stock" / "locale"),
-#    str(BASE_DIR / "templates" / "locale"),
-#    str(BASE_DIR / "utils" / "locale"),
-#    str(BASE_DIR / "utils" / "templates" / "locale"),
-#)
+LOCALE_PATHS = (
+    str(BASE_DIR / "account" / "locale"),
+    str(BASE_DIR / "config" / "locale"),
+    str(BASE_DIR / "utils" / "locale"),
+    str(BASE_DIR / "utils" / "templates" / "locale"),
+)
 
 DATETIME_INPUT_FORMATS += ['%Y/%m/%d']
 DATE_INPUT_FORMATS += [
@@ -210,15 +208,15 @@ CELERY_RESULT_EXTENDED = True
 CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
 
 # Define custom user model
-#AUTH_USER_MODEL = 'account.User'
+AUTH_USER_MODEL = 'account.User'
 AUTHENTICATION_BACKENDS = [
     "django_auth_ldap.backend.LDAPBackend",
     "django.contrib.auth.backends.ModelBackend",
 ]
-#LOGIN_URL = 'account:login'
-#LOGIN_REDIRECT_URL = 'account:index'
-#LOGOUT_URL = 'account:logout'
-#LOGOUT_REDIRECT_URL = 'account:index'
+LOGIN_URL = 'account:login'
+LOGIN_REDIRECT_URL = 'account:index'
+LOGOUT_URL = 'account:logout'
+LOGOUT_REDIRECT_URL = 'account:index'
 
 # Define DJANGO_AUTH_LDAP parameters
 AUTH_LDAP_SERVER_URI = get_env("DJANGO_AUTH_LDAP_SERVER_URI", "", allow_empty=False)

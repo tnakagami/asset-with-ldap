@@ -1,0 +1,422 @@
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|stringformat:'s' }}">
+  <head>
+    {# Required meta tags #}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Asset Management</title>
+    {# Font Awesome #}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    {# Bootstrap 5.3 #}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    {# Tempus Dominus #}
+    <link href="https://cdn.jsdelivr.net/npm/@eonasdan/tempus-dominus@6.9.4/dist/css/tempus-dominus.min.css" rel="stylesheet" crossorigin="anonymous">
+    <style>
+      .custom-min-width {
+        min-width: 290px;
+      }
+      .hidden-arrow::after {
+        display: none;
+      }
+      .custom-boxshadow {
+        box-shadow: 0 3px 3px rgba(72, 78, 85, 0.6);
+        transition: all 0.2s ease-out;
+      }
+      .custom-boxshadow:hover {
+        box-shadow: 0 10px 10px rgba(72, 78, 85, 0.6);
+      }
+      .date-container-days div.dow {
+        color: #333333 !important;
+        font-weight: bold;
+      }
+      .date-container-days div.day.disabled {
+        color: #cfd5db !important;
+      }
+      .date-container-days div.dow:first-child {
+        color: #f00 !important;
+      }
+      .date-container-days div.dow:nth-child(7) {
+        color: #00f !important;
+      }
+      .date-container-days div.day.weekend {
+        color: #f00;
+      }
+      .date-container-days div.day:nth-child(7n) {
+        color: #00f;
+      }
+      .date-container-days div.day.old.weekend,
+      .date-container-days div.day.new.weekend {
+        color: #00000060;
+      }
+      .tempus-dominus-widget {
+        width: 20rem;
+      }
+      .tempus-dominus-widget .date-container-days {
+        grid-auto-rows: 2.5rem !important;
+      }
+    </style>
+    {# <link href="https://cdn.jsdelivr.net/npm/dual-listbox/dist/dual-listbox.css" rel="stylesheet" /> #}
+    <style>
+      .dual-listbox {
+        width: 100%;
+        margin-bottom: 1rem;
+      }
+      .dual-listbox .dual-listbox__container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .dual-listbox .dual-listbox__available,
+      .dual-listbox .dual-listbox__selected {
+        border: 1px solid #ddd;
+        border-radius: 0.375rem;
+        overflow-y: auto;
+        padding: 0;
+        margin-top: 0;
+        width: 100%;
+        height: 15rem;
+        background-color: #fff;
+      }
+      .dual-listbox ul.dual-listbox__available,
+      .dual-listbox ul.dual-listbox__selected {
+        margin-block-end: 0;
+        padding-inline-start: 0;
+      }
+      .dual-listbox .dual-listbox__buttons,
+      .dual-listbox .custom-listbox-buttons {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 0;
+        margin: 0.5rem;
+      }
+      .dual-listbox__buttons span {
+        display: inline-block;
+        transform: rotate(90deg);
+      }
+      .dual-listbox .dual-listbox__title {
+        padding: 0.5rem;
+        font-size: 120%;
+        font-weight: 700;
+        border-width: 1px;
+        margin-top: 0.5rem;
+      }
+      .dual-listbox .dual-listbox__item {
+        display: block;
+        padding: 0.5rem;
+        cursor: pointer;
+        user-select: none;
+        border-bottom: 1px solid #efefef;
+        transition: background-color 0.2s ease;
+
+        &.dual-listbox__item--selected {
+          background-color: #63ccfdb3;
+        }
+      }
+      .dual-listbox .dragging {
+        opacity: 0.5;
+        background-color: rgb(209, 213, 219);
+      }
+      .dual-listbox .drop-in {
+        border: 1px solid rgb(17, 24, 39);
+      }
+      .dual-listbox .drop-above {
+        border: 0;
+        border-top: 1px solid #7c90ff
+      }
+
+      @media (min-width: 992px) {
+        .dual-listbox .dual-listbox__container {
+          display: grid;
+          grid-template-columns: repeat(11, minmax(0, 1fr));
+          grid-template-rows: auto minmax(0, 1fr);
+          gap: 1rem;
+        }
+        .dual-listbox__container > div:nth-of-type(odd) {
+          grid-column: span 5 / span 5;
+        }
+        .dual-listbox .dual-listbox__buttons {
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          grid-column: span 1 / span 1;
+          margin: 0;
+        }
+        .dual-listbox .custom-listbox-buttons {
+          justify-content: center;
+          align-items: center;
+          grid-column: 1 / 12;
+        }
+        .dual-listbox__buttons span {
+          display: inline-block;
+          transform: rotate(0deg);
+        }
+      }
+    </style>
+    {% block header %}
+    {% endblock %}
+  </head>
+  <body class="d-flex flex-column vh-100 custom-min-width bg-body-tertiary">
+    <header class="mb-2">
+      {% include "header.html" %}
+    </header>
+    <main class="w-100 mx-auto mb-auto">
+      <div class="container">
+      {# contents #}
+      {% block content %}
+      {% endblock %}
+      </div>
+    </main>
+    <footer>
+      {% include "footer.html" %}
+    </footer>
+    {# Popperjs and Bootstrap 5.3 javascript #}
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"  crossorigin="anonymous"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js" crossorigin="anonymous"
+            integrity="sha384-fbbOQedDUMZZ5KreZpsbe1LCZPVmfTnH7ois6mU1QK+m14rQ1l2bGBq41eYeM/fS"></script>
+    {# Tempus Dominus #}
+    <script src="https://cdn.jsdelivr.net/npm/@eonasdan/tempus-dominus@6.9.4/dist/js/tempus-dominus.min.js" crossorigin="anonymous"></script>
+    {# Dual listbox #}
+    <script src="https://cdn.jsdelivr.net/npm/dual-listbox/dist/dual-listbox.min.js"></script>
+    {% block bodyjs %}
+    <script>
+      class HelperMethods {
+        constructor() {
+          this.getCookie = this.getCookie.bind(this);
+          this.registerDeleteModalEvent = this.registerDeleteModalEvent.bind(this);
+          this.setupPicker = this.setupPicker.bind(this);
+          this.setupDownloadStatus = this.setupDownloadStatus.bind(this);
+          this.createDebounce = this.createDebounce.bind(this);
+          this.createDualListbox = this.createDualListbox.bind(this);
+        }
+        getCookie(name) {
+          let cookieValue = null;
+
+          if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+
+            for (const cookie of cookies) {
+              if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+              }
+            }
+          }
+
+          return cookieValue;
+        }
+        registerDeleteModalEvent(args) {
+          const {targetCSS, formID, modalID} = args;
+          const deleteBtns = document.querySelectorAll(`.${targetCSS}`);
+          const deleteForm = document.getElementById(formID);
+          const targetField = document.getElementById('target-name');
+
+          for (const btn of deleteBtns) {
+            btn.addEventListener('click', (event) => {
+              deleteForm.action = btn.dataset.url;
+              targetField.textContent = btn.dataset.name;
+              const modal = new bootstrap.Modal(`#${modalID}`);
+              modal.show();
+            });
+          }
+        }
+        setupPicker(element) {
+          // Process of purchase data field
+          const pickerCallback = (event, target) => {
+            if (!event.isClear && event.isValid && event.date) {
+              target.viewDate = event.date;
+            }
+          };
+          const picker = new tempusDominus.TempusDominus(element, {
+            localization: {
+              format: 'yyyy/MM/dd',
+              dayViewHeaderFormat: { year: 'numeric', month: 'long' },
+            },
+            display: {
+              components: {
+                clock: false,
+              },
+              buttons: {
+                close: true,
+              },
+              icons: {
+                type:     'icons',
+                date:     'fas fa-calendar-week',
+                up:       'fas fa-arrow-up',
+                down:     'fas fa-arrow-down',
+                previous: 'fas fa-chevron-left',
+                next:     'fas fa-chevron-right',
+                clear:    'fas fa-trash',
+                close:    'fas fa-x',
+              },
+              viewMode: 'calendar',
+            },
+          });
+          picker.subscribe('change.td', function (event) {pickerCallback(event, this);});
+          // Register focus event and click event
+          let isFocused = false;
+          element.addEventListener('focusin', function (event) {
+            isFocused = true;
+
+            window.setTimeout(() => {
+              if (isFocused) {
+                this.click();
+              }
+              isFocused = false;
+            }, 200);
+          });
+          element.addEventListener('click', (envet) => {
+            isFocused = false;
+          });
+          document.addEventListener('keyup', (event) => {
+            if (event.key === 'Escape') {
+              picker.hide();
+            }
+          });
+
+          return picker;
+        }
+        setupDownloadStatus(key, option, callback) {
+          // Setup timer
+          const timerId = window.setInterval(() => {
+            // Check whether targetCookieValue exists or not
+            const target = `${key}=completed`;
+
+            if (document.cookie.includes(target)) {
+              window.clearInterval(timerId);
+              callback();
+              // Execute post-process
+              document.cookie = `${key}=; max-age=0; path=/; ${option}`;
+            }
+          }, 1000);
+        }
+        createDebounce(callback, delay=100) {
+          let timeoutId = null;
+          let width = window.innerWidth;
+
+          const wrapper = function (...args) {
+            const currentWidth = window.innerWidth;
+            // Check current window width
+            if (width !== currentWidth) {
+              // Update current width
+              width = currentWidth;
+              // Reset timeout event
+              clearTimeout(timeoutId);
+              timeoutId = setTimeout(() => callback.apply(this, args), delay);
+            }
+          };
+
+          return wrapper;
+        }
+        createDualListbox(elementId, options) {
+          const element = document.getElementById(elementId);
+          const dualListbox = new DualListbox(element, {
+            availableTitle: element.dataset.available,
+            selectedTitle:  element.dataset.selected,
+            draggable: false,
+            enableDoubleClick: true,
+            options: options,
+            {% comment %}
+            showSortButtons: true,
+            upButtonText: element.dataset.uptxt,
+            downButtonText: element.dataset.downtxt,
+            {% endcomment %}
+          });
+          // Add search field's events
+          dualListbox.addEventListener('added', (event) => {
+            dualListbox.search_left.focus();
+            dualListbox.search_left.dispatchEvent(new Event('change'));
+          });
+          dualListbox.addEventListener('removed', (event) => {
+            dualListbox.search_right.focus();
+            dualListbox.search_right.dispatchEvent(new Event('change'));
+          });
+          dualListbox.search_left.addEventListener('focusin', (event) => {
+            dualListbox.search_right.value = '';
+            dualListbox.search_right.dispatchEvent(new Event('change'));
+          });
+          dualListbox.search_right.addEventListener('focusin', (event) => {
+            dualListbox.search_left.value = '';
+            dualListbox.search_left.dispatchEvent(new Event('change'));
+          });
+          // Update sort function
+          dualListbox.sortFunction = (leftOpt, rightOpt) => {
+            const lv = leftOpt.order || 0;
+            const rv = rightOpt.order || 0;
+            const out = (lv < rv) ? (-1) : ((lv > rv) ? 1 : 0);
+
+            return out;
+          };
+          // Update css
+          dualListbox.search_left.classList.remove('dual-listbox__search');
+          dualListbox.search_left.classList.add('form-control', 'px-2');
+          dualListbox.search_right.classList.remove('dual-listbox__search');
+          dualListbox.search_right.classList.add('form-control', 'px-2');
+          const textPairs = Object.freeze({
+            add_button: '>',
+            add_all_button: '>>',
+            remove_button: '<',
+            remove_all_button: '<<',
+          });
+          // Replace original css setting to bootstrap-based one
+          for (const [name, text] of Object.entries(textPairs)) {
+            dualListbox[name].classList.remove('dual-listbox__button');
+            dualListbox[name].classList.add('btn', 'btn-outline-dark', 'w-100', 'h-100', 'm-2');
+            dualListbox[name].innerHTML = `<span>${text}</span>`;
+          }
+          {% comment %}
+          // Replace original css to sort buttons
+          const lastChild = dualListbox.dualListBoxContainer.lastChild;
+          const sortBtns = lastChild.querySelectorAll('button');
+          for (const btn of sortBtns) {
+            btn.classList.remove('dual-listbox__button');
+            btn.classList.add('btn', 'btn-outline-dark', 'w-100', 'h-100', 'm-2');
+            // Remove event listener
+            const clone = btn.cloneNode(true);
+            btn.replaceWith(clone);
+            // Add new event listener
+            clone.addEventListener('click', (event) => {
+              event.preventDefault();
+              const getSelectedItems = () => document.querySelectorAll('.dual-listbox__selected > li');
+              const self = dualListbox;
+              const query = 'dual-listbox__item--selected';
+              const selected = document.querySelector(`.${query}`);
+              // Selected item exists
+              if (selected) {
+                const oldIndex = self.options.findIndex((opt) => opt.value == selected.dataset.id);
+                const newIndex = (btn.innerText === self.upButtonText) ? (oldIndex - 1) : (oldIndex + 1);
+                const selectedItems = getSelectedItems();
+                // Target index is valid
+                if ((0 <= newIndex) && (newIndex < selectedItems.length)) {
+                  const cutOptions = self.options.splice(oldIndex, 1);
+                  self.options.splice(newIndex, 0, cutOptions[0]);
+                  self.updateAvailableListbox();
+                  self.updateSelectedListbox();
+                  self.syncSelect();
+                  // Update selected status
+                  for (const item of getSelectedItems()) {
+                    if (item.dataset.id === selected.dataset.id) {
+                      item.classList.add(query);
+                      break;
+                    }
+                  }
+                }
+              }
+            });
+          }
+          lastChild.classList.remove('dual-listbox__buttons');
+          lastChild.classList.add('custom-listbox-buttons');
+          {% endcomment %}
+
+          return dualListbox;
+        }
+      }
+    </script>
+    {% endblock %}
+  </body>
+</html>
