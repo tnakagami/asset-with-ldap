@@ -1,0 +1,22 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: asset-management 0.1.0\n"
+"Report-Msgid-Bugs-To: tnakagami\n"
+"POT-Creation-Date: 2025-05-10 15:45+0900\n"
+"PO-Revision-Date:  2025-05-12 14:00+0900\n"
+"Last-Translator: tnakagami\n"
+"Language-Team: language-solo-team\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+#: utils/templates/renderer/custom_form.html:6
+msgid "Errors"
+msgstr "エラー"

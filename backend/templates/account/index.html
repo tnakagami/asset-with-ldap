@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+{% include 'breadcrumbs.html' with title=_("Index") %}
+<div class="row justify-content-center">
+  <div class="col">
+    <div class="row row-cols-1 row-cols-md-2 g-2">
+      {% if not user.is_authenticated %}
+      <div class="col">
+        <p>{% trans "Please login from above link." %}</p>
+      </div>
+      <div class="col"></div>
+      {% else %}
+      <div class="col">
+        <a href="{% url 'stock:dashboard' %}" class="link-underline link-underline-opacity-0">
+          <div class="card h-100 custom-boxshadow">
+            <div class="card-body">
+              <p class="card-title h3">{% trans "Dashboard" %}</p>
+              <p class="card-text">{% trans "Show your assets." %}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col">
+        <a href="{% url 'stock:investment_history' %}" class="link-underline link-underline-opacity-0">
+          <div class="card h-100 custom-boxshadow">
+            <div class="card-body">
+              <p class="card-title h3">{% trans "Investment history" %}</p>
+              <p class="card-text">{% trans "Show your investment history." %}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col">
+        <a href="{% url 'stock:list_snapshot' %}" class="link-underline link-underline-opacity-0">
+          <div class="card h-100 custom-boxshadow">
+            <div class="card-body">
+              <p class="card-title h3">{% trans "Snapshot list" %}</p>
+              <p class="card-text">{% trans "Check/Register/Update/Delete snapshots" %}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col">
+        <a href="{% url 'stock:compare_snapshot' %}" class="link-underline link-underline-opacity-0">
+          <div class="card h-100 custom-boxshadow">
+            <div class="card-body">
+              <p class="card-title h3">{% trans "Compare specific snapshot pair" %}</p>
+              <p class="card-text">{% trans "Compare snapshot pair selected by user" %}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col">
+        <a href="{% url 'stock:list_cash' %}" class="link-underline link-underline-opacity-0">
+          <div class="card h-100 custom-boxshadow">
+            <div class="card-body">
+              <p class="card-title h3">{% trans "Cash list" %}</p>
+              <p class="card-text">{% trans "Check/Register/Update/Delete cashes" %}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col">
+        <a href="{% url 'stock:list_purchased_stock' %}" class="link-underline link-underline-opacity-0">
+          <div class="card h-100 custom-boxshadow">
+            <div class="card-body">
+              <p class="card-title h3">{% trans "Purchased stock list" %}</p>
+              <p class="card-text">{% trans "Check/Register/Update/Delete purchsed sotcks" %}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col">
+        <a href="{% url 'stock:list_snapshot_task' %}" class="link-underline link-underline-opacity-0">
+          <div class="card h-100 custom-boxshadow">
+            <div class="card-body">
+              <p class="card-title h3">{% trans "Periodic task list for snapshot" %}</p>
+              <p class="card-text">{% trans "Check/Register/Update/Delete periodic tasks for snapshot" %}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col">
+        <a href="{% url 'stock:list_stock_screener' %}" class="link-underline link-underline-opacity-0">
+          <div class="card h-100 custom-boxshadow">
+            <div class="card-body">
+              <p class="card-title h3">{% trans "Stock screener" %}</p>
+              <p class="card-text">{% trans "Check/Register/Update/Delete stock screening conditions" %}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col">
+        <a href="{% url 'stock:explanation' %}" class="link-underline link-underline-opacity-0">
+          <div class="card h-100 custom-boxshadow">
+            <div class="card-body">
+              <p class="card-title h3">{% trans "Explanation" %}</p>
+              <p class="card-text">{% trans "Explain terms with relevant to stock." %}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endif %}
+      <div class="col">
+        <a href="{{ request.scheme }}://{{ request.get_host }}/flower/" class="link-underline link-underline-opacity-0" target="_blank">
+          <div class="card h-100 custom-boxshadow">
+            <div class="card-body">
+              <p class="card-title h3">{% trans "Monitoring celery tasks" %}</p>
+              <p class="card-text">{% trans "Monitor celery tasks using flower." %}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block bodyjs %}
+{% endblock %}

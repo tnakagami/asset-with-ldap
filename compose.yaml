@@ -1,0 +1,167 @@
+x-logging: &json-logging
+  driver: json-file
+  options:
+    max-size: "1m"
+    max-file: "3"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+        USERNAME: user
+        GROUPNAME: user
+        TZ: ${ASSETMGMT_TZ:-Asia/Tokyo}
+    image: backend.asset-management
+    container_name: backend.asset-management
+    restart: always
+    env_file:
+      - ./env_files/backend/docker.env
+      - ./env_files/backend/.env
+      - ./env_files/postgres/.env
+    environment:
+      DJANGO_TIME_ZONE: ${ASSETMGMT_TZ:-Asia/Tokyo}
+    volumes:
+      - static-volume:/var/static
+      - ./backend/uwsgi.ini:/opt/uwsgi.ini:ro
+      - ./backend/bashrc:/opt/home/.bashrc:ro
+      - ./backend/src:/opt/app
+      - ./backend/pyproject.toml:/opt/pyproject.toml
+    logging: *json-logging
+    ports:
+      - "${ASSETMGMT_IP_ADDR?set ASSETMGMT_IP_ADDR in .env}:8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend-link
+
+  flower:
+    image: backend.asset-management
+    container_name: flower.asset-management
+    restart: always
+    env_file:
+      - ./env_files/backend/docker.env
+      - ./env_files/backend/.env
+      - ./env_files/postgres/.env
+    environment:
+      DJANGO_TIME_ZONE: ${ASSETMGMT_TZ:-Asia/Tokyo}
+      FLOWER_ADDRESS: "0.0.0.0"
+      FLOWER_PORT: "5053"
+      FLOWER_URL_PREFIX: flower
+      FLOWER_PURGE_OFFLINE_WORKERS: "60"
+      FLOWER_MAX_WORKERS: "16"
+      FLOWER_MAX_TASKS: "4096"
+    user: root
+    working_dir: /opt
+    entrypoint: /opt/entrypoint.sh
+    command: /opt/command.sh
+    volumes:
+      - ./flower/entrypoint.sh:/opt/entrypoint.sh:ro
+      - ./flower/command.sh:/opt/command.sh:ro
+      - ./flower/custom-flower.js:/opt/home/custom-flower.js:ro
+      - ./backend/src:/opt/app:ro
+      - ./backend/bashrc:/opt/home/.bashrc:ro
+    logging: *json-logging
+    ports:
+      - "${ASSETMGMT_IP_ADDR?set ASSETMGMT_IP_ADDR in .env}:5053:5053"
+    depends_on:
+      celery:
+        condition: service_started
+      redis:
+        condition: service_started
+    networks:
+      - backend-link
+
+  celery:
+    image: backend.asset-management
+    container_name: celery.asset-management
+    restart: always
+    env_file:
+      - ./env_files/backend/docker.env
+      - ./env_files/backend/.env
+      - ./env_files/postgres/.env
+    environment:
+      NUM_CPUS: "3"
+      DJANGO_TIME_ZONE: ${ASSETMGMT_TZ:-Asia/Tokyo}
+    working_dir: /opt
+    entrypoint: /opt/entrypoint.sh
+    volumes:
+      - ./celery/entrypoint.sh:/opt/entrypoint.sh:ro
+      - ./celery/show-log.sh:/opt/show-log.sh:ro
+      - ./backend/src:/opt/app:ro
+      - ./backend/bashrc:/opt/home/.bashrc:ro
+    logging: *json-logging
+    depends_on:
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend-link
+
+  redis:
+    build:
+      context: ./redis
+      dockerfile: Dockerfile
+    image: redis.asset-management
+    container_name: redis.asset-management
+    restart: always
+    privileged: true
+    volumes:
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    logging: *json-logging
+    expose:
+      - "6379"
+    networks:
+      - backend-link
+
+  postgres:
+    build:
+      context: ./postgres
+      dockerfile: Dockerfile
+      args:
+        TZ: ${ASSETMGMT_TZ:-Asia/Tokyo}
+    image: postgres.asset-management
+    container_name: postgres.asset-management
+    restart: always
+    env_file:
+      - ./env_files/postgres/.env
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+      LANG: C
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --locale=C"
+    volumes:
+      - db-volume:/var/lib/postgresql/data
+    logging: *json-logging
+    expose:
+      - "5432"
+    networks:
+      - backend-link
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-postgres}"]
+      start_period: 15s
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+networks:
+  backend-link:
+    name: backend-asset-management
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.30.18.0/24
+          gateway: 172.30.18.1
+
+volumes:
+  static-volume:
+    name: static-asset-management
+    driver: local
+  db-volume:
+    name: postgres-asset-management
+    driver: local
