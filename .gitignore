@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+### Additional setting defined by user
+env_files/backend/certs/*
+!env_files/backend/certs/.gitkeep
+env_files/backend/backup_certs/*
+!env_files/backend/backup_certs/.gitkeep
