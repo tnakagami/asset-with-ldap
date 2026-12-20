@@ -171,9 +171,8 @@ while [ -n "$1" ]; do
       ;;
 
     loaddata )
-      docker-compose up -d
-      yaml_file_path='stock/fixtures/${DJANGO_LANGUAGE_CODE}/*.yaml'
-      docker exec ${_BACKEND_CONTAINER_NAME} bash -c "python manage.py loaddata ${yaml_file_path}"
+      docker compose up -d
+      docker exec ${_BACKEND_CONTAINER_NAME} bash -c '${APP_ROOT_PATH}/stock/fixtures/load_yaml.sh'
 
       shift
       ;;

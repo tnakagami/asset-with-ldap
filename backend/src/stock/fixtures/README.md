@@ -92,12 +92,12 @@ popd
 
     ```python
     import django
-    from config.define_module import setup_default_setting
+    from config.env import set_default_setting_module
 
     #
     # Setup
     #
-    setup_default_setting()
+    set_default_setting_module("DJANGO_EXECUTABLE_TYPE")
     django.setup()
 
     # Import relevant models
@@ -150,12 +150,12 @@ popd
     ```python
     import yaml
     import django
-    from config.define_module import setup_default_setting
+    from config.env import set_default_setting_module
 
     #
     # Setup
     #
-    setup_default_setting()
+    set_default_setting_module("DJANGO_EXECUTABLE_TYPE")
     django.setup()
 
     # Import relevant models

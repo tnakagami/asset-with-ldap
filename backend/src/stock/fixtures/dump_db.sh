@@ -1,8 +1,8 @@
 #!/bin/bash
 
-readonly APP_ROOT_DIR=/opt/app
-readonly MANAGE_PATH=$(find ${APP_ROOT_DIR} -name "manage.py")
-readonly BASE_DIR=${APP_ROOT_DIR}/stock/fixtures
+readonly APP_ROOT_PATH=/opt/app
+readonly MANAGE_PATH=$(find ${APP_ROOT_PATH} -name "manage.py")
+readonly BASE_DIR=${APP_ROOT_PATH}/stock/fixtures
 
 echo Create db_industry.yaml to ${BASE_DIR} based on database.
 {
@@ -32,10 +32,10 @@ echo Create valid_stocks.json to ${BASE_DIR} based on database.
 cat <<- _EOF_ | python ${MANAGE_PATH} shell -v 2
 import django
 import json
-from config.define_module import setup_default_setting
+from config.env import set_default_setting_module
 from django.core import serializers
 
-setup_default_setting()
+set_default_setting_module("DJANGO_EXECUTABLE_TYPE")
 django.setup()
 
 # Import Stock model
