@@ -1,0 +1,401 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block header %}
+<style>
+  /* For Chart.js */
+  .wrap-bar-chart {
+    position: relative;
+    height: 100vh;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+{% include 'breadcrumbs.html' with title=_("Investment history") %}
+<div class="row justify-content-center">
+  <div class="col">
+  {% if snapshots %}
+  <div class="row row-cols-1 g-2">
+    <div class="col">
+      <p class="fs-4">{% trans "Target snapshots" %}</p>
+      <select
+        name="snapshots"
+        id="snapshots"
+        data-available="{% trans 'All snapshots' %}"
+        data-selected="{% trans 'Selected snapshots' %}"
+        data-uptxt="{% trans 'Move selected item up' %}"
+        data-downtxt="{% trans 'Move selected item down' %}"
+      ></select>
+    </div>
+    <div class="col">
+      <p class="fs-5">{% trans "Sort type" %}</p>
+      <select name="sortType" id="sort-type" class="form-control">
+        <option value="none" data-type="none">{% trans "Without sorting" %}</option>
+        <option value="priority" data-type="asc">{% trans "Priority (ASC)" %}</option>
+        <option value="priority" data-type="desc">{% trans "Priority (DESC)" %}</option>
+        <option value="startDate" data-type="asc">{% trans "Start date (ASC)" %}</option>
+        <option value="startDate" data-type="desc">{% trans "Start date (DESC)" %}</option>
+        <option value="endDate" data-type="asc" selected>{% trans "End date (ASC)" %}</option>
+        <option value="endDate" data-type="desc">{% trans "End date (DESC)" %}</option>
+      </select>
+    </div>
+    <div class="col">
+      <button
+        type="button"
+        id="update-graph"
+        class="btn btn-primary w-100 custom-boxshadow"
+      >
+        {% trans "Update graph" %}
+      </button>
+    </div>
+  </div>
+  <div class="row row-cols-1 g-2">
+    <div class="col">
+      <p class="fs-4 mt-3">{% trans "Histories" %}</p>
+    </div>
+    <div class="col wrap-bar-chart">
+      <canvas id="portfolio-chart" class="w-100"></canvas>
+    </div>
+    <div class="col wrap-bar-chart">
+      <canvas id="dividend-chart" class="w-100"></canvas>
+    </div>
+    <div class="col">
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th scope="col">{% trans "Title" %}</th>
+              <th scope="col" class="text-nowrap text-center">{% trans "#Stocks" %}</th>
+              <th scope="col" class="text-nowrap text-center">{% trans "Total counts" %}</th>
+              <th scope="col" class="text-nowrap text-center">{% trans "Purchased price" %}</th>
+              <th scope="col" class="text-nowrap text-center">{% trans "Evaluated price" %}</th>
+              <th scope="col" class="text-nowrap text-center">{% trans "Diff" %}</th>
+              <th scope="col" class="text-nowrap text-center">{% trans "Dividend (per year)" %}</th>
+              <th scope="col" class="text-nowrap text-center">{% trans "Dividend yield" %}</th>
+              <th scope="col" class="text-nowrap text-center">{% trans "Cash" %}</th>
+            </tr>
+          </thead>
+          <tbody id="all-snapshot-list" class="table-group-divider">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p>{% trans "There is no snapshots. Please add your snapshots in the following link." %}</p>
+  <p>
+    <a
+      href="{% url 'stock:register_snapshot' %}"
+      class="btn btn-outline-primary w-100 custom-boxshadow"
+    >
+      {% trans "Register snapshot" %}
+    </a>
+  </p>
+  {% endif %}
+  </div>
+</div>
+
+<template id="tbody-template">
+<tr>
+  <td scope="row"><span class="ss-title"></span></td>
+  <td class="text-end"><span class="ss-count"></span></td>
+  <td class="text-end"><span class="ss-total"></span></td>
+  <td class="text-end"><span class="ss-purchasedPrice"></span></td>
+  <td class="text-end"><span class="ss-stockPrice"></span></td>
+  <td class="text-end"><span class="ss-diff"></span></td>
+  <td class="text-end"><span class="ss-dividend"></span></td>
+  <td class="text-end"><span class="ss-yield"></span>&#37;</td>
+  <td class="text-end"><span class="ss-cash"></span></td>
+</tr>
+</template>
+{% endblock %}
+
+{% block bodyjs %}
+{{ block.super }}
+{% for instance in snapshots %}
+  {{ instance.get_jsonfield }}{% endfor %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"
+        integrity="sha512-ZwR1/gSZM3ai6vCdI+LVF1zSq/5HznD3ZSTk7kajkaj4D292NLuduDCO1c/NT8Id+jE58KYLKT7hXnbtryGmMg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  //
+  // Create chart data based on snapshot
+  //
+  const createChartData = (indices, options) => {
+    const getRecords = (data) => {
+      const purchasedPairs = {};
+      // Collect each stock data
+      const baseStocks = data.purchased_stocks.map((record) => {
+        const _scaler = (val) => val * record.count;
+        const targetStock = record.stock;
+        const stockPrice = targetStock.price;
+        const pStockPrice = record.price;
+        const diff = _scaler(stockPrice) - _scaler(pStockPrice);
+
+        return {
+          code: targetStock.code,
+          dividend: _scaler(targetStock.dividend),
+          price: _scaler(record.price),
+          count: record.count,
+          diff: diff,
+        };
+      });
+      // Concatenate same code data
+      for (const item of baseStocks) {
+        const code = item.code;
+
+        if (Object.hasOwn(purchasedPairs, code)) {
+          purchasedPairs[code].dividend += item.dividend;
+          purchasedPairs[code].price += item.price;
+          purchasedPairs[code].diff += item.diff;
+          purchasedPairs[code].count += item.count;
+        }
+        else {
+          purchasedPairs[code] = {
+            dividend: item.dividend,
+            price: item.price,
+            diff: item.diff,
+            count: item.count,
+          };
+        }
+      };
+      const output = [{
+        dividend: 0,
+        price: (data.cash.balance || 0),
+        diff: 0,
+        count: 0,
+      }].concat(Object.values(purchasedPairs));
+
+      return output;
+    };
+    const getTotal = (arr, callback) => arr.reduce((acc, item) => acc + callback(item), 0);
+    // Load relevant data
+    const records = indices.map((idx) => options[idx].value)
+                           .map((uuid) => JSON.parse(document.getElementById(uuid).textContent))
+                           .map(getRecords);
+    const snapshotNameList = indices.map((idx) => options[idx].text);
+    const histories = {
+      ssName:    snapshotNameList,
+      count:     records.map((arr) => arr.slice(1).length),
+      total:     records.map((arr) => getTotal(arr.slice(1), (item) => item.count)),
+      purchased: records.map((arr) => getTotal(arr.slice(1), (item) => item.price)),
+      current:   records.map((arr) => getTotal(arr.slice(1), (item) => item.price + item.diff)),
+      diff:      records.map((arr) => getTotal(arr.slice(1), (item) => item.diff)),
+      dividend:  records.map((arr) => getTotal(arr.slice(1), (item) => item.dividend)),
+      yield:     [],
+      cash:      records.map((arr) => arr[0].price),
+    };
+    histories.yield = histories.dividend.map((dividend, idx) => {
+      const ratio = dividend / histories.purchased[idx] * 100.0;
+      const ret = ratio.toFixed(2);
+
+      return ret;
+    });
+    // Create output
+    const output = {
+      portfolioHistory: {
+        title: '{% trans "Portfolio history" %}',
+        labels: snapshotNameList,
+        datasets: [{
+          label: '{% trans "Purchased price" %}',
+          data: histories.purchased,
+          backgroundColor: '#36A2EB',
+        }, {
+          label: '{% trans "Evaluated price" %}',
+          data: histories.current,
+          backgroundColor: '#FF6384',
+        }],
+      },
+      dividendHistory: {
+        title: '{% trans "Dividend history (per year)" %}',
+        labels: snapshotNameList,
+        datasets: [{
+          label: '{% trans "Dividend (per year)" %}',
+          data: histories.dividend,
+          backgroundColor: '#9966FF',
+        }],
+      },
+    };
+    output.histories = histories;
+
+    return output;
+  };
+
+  //
+  // Update history table
+  //
+  const updateTable = (histories) => {
+    const tbody = document.getElementById('all-snapshot-list');
+    const template = document.getElementById('tbody-template');
+    const nodeList = {
+      title: histories.ssName,
+      count: histories.count,
+      total: histories.total,
+      purchasedPrice: histories.purchased,
+      stockPrice: histories.current,
+      diff: histories.diff,
+      dividend: histories.dividend,
+      yield: histories.yield,
+      cash: histories.cash,
+    };
+    tbody.innerHTML = '';
+
+    histories.ssName.forEach((_, idx) => {
+      const clone = template.content.cloneNode(true);
+
+      for (const [key, arr] of Object.entries(nodeList)) {
+        const element = clone.querySelector(`.ss-${key}`);
+        const val = arr[idx];
+        element.textContent = (key !== 'title') ? val.toLocaleString() : val;
+
+        if ((key === 'diff') && (val < 0)) {
+          element.classList.add('text-danger');
+        }
+      }
+      tbody.appendChild(clone);
+    });
+  };
+
+  //
+  // Draw bar chart
+  //
+  const drawBarChart = (chart, target, history) => {
+    const context = document.getElementById(target);
+    const widthThreshold = 768;
+    const currentWidth = window.screen.availWidth;
+    const judgement = (currentWidth <= widthThreshold) ? true : false;
+
+    if (chart) {
+      chart.destroy();
+    }
+    chart = new Chart(context, {
+      type: 'bar',
+      data: {
+        labels: history.labels,
+        datasets: history.datasets,
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        indexAxis: 'y',
+        scales: {
+          y: {
+            beforeBuildTicks: function (axis) {
+              axis.chart.options.scales.y.ticks.autoSkip = judgement;
+            },
+            ticks: {
+              autoSkip: false,
+              maxTicksLimit: history.labels.length,
+              callback: function(value, index, ticks) {
+                const maxDisplayLen = 3;
+                const label = this.getLabelForValue(value);
+                const condition = judgement && (label.length > maxDisplayLen);
+                const out = condition ? `${label.slice(0, maxDisplayLen)}...` : label;
+
+                return out;
+              },
+            },
+          },
+        },
+        plugins: {
+          legend: {
+            display: false,
+          },
+          title: {
+            display: true,
+            text: history.title,
+          },
+          tooltip: {
+            callbacks: {
+              label: function (tooltipItem) {
+                return `${tooltipItem.dataset.label}: ${tooltipItem.formattedValue}`;
+              },
+            },
+          },
+        },
+      },
+    });
+
+    return chart;
+  };
+
+  //
+  // Initialization
+  //
+  const init = () => {
+    // Create helper method's instance
+    const helper = new HelperMethods();
+    // Initialize select DOM element
+    const options = [{% for instance in snapshots %}
+      {
+        text: '{{ instance.title }}',
+        value: '{{ instance.uuid }}',
+        order: {{ forloop.counter }},
+        selected: false,
+        priority: {{ instance.priority }},
+        startDate: new Date('{{ instance.start_date|date:"c" }}'),
+        endDate: new Date('{{ instance.end_date|date:"c" }}'),
+      },{% endfor %}
+    ];
+    helper.createDualListbox('snapshots', options);
+    // Define chart's variables
+    let portfolioChart = null;
+    let dividendChart = null;
+    //
+    // Add click event
+    //
+    const updateGraph = document.getElementById('update-graph');
+    updateGraph.addEventListener('click', (event) => {
+      event.target.disabled = true;
+
+      // Define sort function
+      const sortAlgorithm = (() => {
+        // Get sort type
+        const sortType = document.getElementById('sort-type');
+        const key = sortType.value;
+        const orderingType = sortType.selectedOptions[0].dataset.type.toLowerCase();
+        const sign = (orderingType === 'asc') ? 1 : (-1);
+        const compare = (val) => ((val > 0) ? sign : ((val < 0) ? (-sign) : 0));
+        // le: left element, re: right element
+        if (key === 'none') {
+          return (le, re) => 0;
+        }
+        else if (key === 'priority') {
+          return (le, re) => compare(le.priority - re.priority);
+        }
+        // In the case of startDate or endDate
+        else {
+          return (le, re) => compare(le[key].getTime() - re[key].getTime());
+        }
+      })();
+      // Get selected options and sorted ones
+      const selectedOpts = (() => {
+        const ssElem = document.querySelector('ul.dual-listbox__selected');
+        const requestedUUIDs = Array.from(ssElem.querySelectorAll('li')).map((item) => item.dataset.id);
+        const targets = options.filter((elem) => requestedUUIDs.includes(elem.value));
+
+        return targets;
+      })();
+      const sortedIndices = selectedOpts.map((_, idx) => idx)
+                                        .sort((li, ri) => sortAlgorithm(selectedOpts[li], selectedOpts[ri]));
+      // Create chart data
+      const output = createChartData(sortedIndices, selectedOpts);
+      // Update table
+      updateTable(output.histories);
+      // Draw charts
+      portfolioChart = drawBarChart(portfolioChart, 'portfolio-chart', output.portfolioHistory);
+      dividendChart  = drawBarChart(dividendChart,  'dividend-chart',  output.dividendHistory);
+
+      event.target.disabled = false;
+    });
+    window.addEventListener('resize', helper.createDebounce(() => updateGraph.dispatchEvent(new Event('click'))));
+  };
+  //
+  // Add DOM event
+  //
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+{% endblock %}

@@ -119,3 +119,12 @@ def get_env(
             strip_slash=strip_slash,
         )
     return value
+
+def set_default_setting_module(name):
+    valid_types = ["development", "release"]
+    default_type = valid_types[0]
+    exec_type = (get_env(name, default_type, allow_empty=False) or default_type).lower()
+
+    if exec_type not in valid_types:
+        raise ValueError(f"Unsupported DJANGO_EXECUTABLE_TYPE: {exec_type!r}")
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", f"config.settings.{exec_type}")

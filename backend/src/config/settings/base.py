@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'django_celery_beat',
     # apps
     'account',
+    'stock',
 ]
 
 MIDDLEWARE = [
@@ -157,6 +158,8 @@ USE_TZ = True
 LOCALE_PATHS = (
     str(BASE_DIR / "account" / "locale"),
     str(BASE_DIR / "config" / "locale"),
+    str(BASE_DIR / "stock" / "locale"),
+    str(BASE_DIR / "templates" / "locale"),
     str(BASE_DIR / "utils" / "locale"),
     str(BASE_DIR / "utils" / "templates" / "locale"),
 )

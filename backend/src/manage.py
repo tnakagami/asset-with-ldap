@@ -2,15 +2,11 @@
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
-from config.env import get_env
+from config.env import set_default_setting_module
 
 def main():
     """Run administrative tasks."""
-    exec_type = (get_env("DJANGO_EXECUTABLE_TYPE", "development", allow_empty=False) or "development").lower()
-
-    if exec_type not in {"development", "release"}:
-        raise ValueError(f"Unsupported DJANGO_EXECUTABLE_TYPE: {exec_type!r}")
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", f"config.settings.{exec_type}")
+    set_default_setting_module("DJANGO_EXECUTABLE_TYPE")
 
     try:
         from django.core.management import execute_from_command_line
