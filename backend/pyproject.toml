@@ -9,8 +9,8 @@ readme = "README.md"
 requires-python = ">=3.10"
 
 [project.urls]
-homepage = "https://github.com/tnakagami/asset-management/blob/master/README.md"
-repository = "https://github.com/tnakagami/asset-management"
+homepage = "https://github.com/tnakagami/asset-with-ldap/blob/master/README.md"
+repository = "https://github.com/tnakagami/asset-with-ldap"
 
 [tool.poetry]
 package-mode = false
