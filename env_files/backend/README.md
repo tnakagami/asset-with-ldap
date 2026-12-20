@@ -25,9 +25,8 @@ Please see [`env.sample`](./env.sample) for details.
 Place self-signed or internal CA certificates for LDAPS (`DJANGO_AUTH_LDAP_SERVER_URI`) in `env_files/backend/certs/`.
 
 ```bash
-# Example
-openssl s_client -showcerts -connect 192.168.0.4:636 </dev/null 2>/dev/null | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/{ if(/BEGIN CERTIFICATE/){a++}; out="./env_files/backend/certs/ad-dc-"a".crt"; print >out}'
-ls -la ./env_files/backend/certs/
+#Example
+./wrapper.sh store-cert 192.168.0.4:636
 ```
 
 Keep the directory tracked with `.gitkeep` while excluding certificate files from Git via `.gitignore`:

@@ -95,6 +95,7 @@ while [ -n "$1" ]; do
 
     start )
       docker compose up -d
+      docker exec -u root ${_BACKEND_CONTAINER_NAME} update-ca-certificates
 
       shift
       ;;
