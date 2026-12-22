@@ -191,7 +191,7 @@ while [ -n "$1" ]; do
         target_cert=${cert_dir}/ad-dc.crt
 
         if [[ -e ${target_cert} ]]; then
-          mv ${target_cert} ${backup_dir}/backup.ad-dc.crt.$(date +%Y%m%d-%H%M%S)
+          mv ${target_cert} ${backup_dir}/backup.ad-dc.crt.$(date +%Y%m%d-%H%M%S).bak
         fi
         openssl s_client -showcerts -servername ${host} -connect ${addc_server} </dev/null 2>/dev/null | awk '
           BEGIN {
