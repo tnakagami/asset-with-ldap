@@ -1,9 +1,8 @@
 from django.urls import reverse
-from django.utils.translation import gettext_lazy
 from django.views.generic import CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from crumbles import CrumblesViewMixin, CrumbleDefinition
-from operator import attrgetter, methodcaller
+from operator import attrgetter
 
 class IsOwner(UserPassesTestMixin):
   owner_name = 'user'

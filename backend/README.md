@@ -6,7 +6,7 @@ Migrations are how Django stores changes to your models and Django manages your 
 ```bash
 # In the host environment
 ./wrapper.sh migrate
-docker-compose run --rm backend bash
+docker compose run --rm backend bash
 
 # In the docker environment
 python manage.py migrate django_celery_results
@@ -38,6 +38,22 @@ python manage.py loaddata industry.yaml stock.yaml
 #
 ```
 
+### Collect static files
+If you need static files such as admin site, then execute the following command.
+
+```bash
+# In the host environment
+docker compose exec -u root backend bash
+# In the docker environment
+chown -R user:user /var/static
+exit # or press Ctrl + D
+
+# In the host environment
+docker compose exec backend bash
+# In the docker environment
+python manage.py collectstatic --noinput
+```
+
 ### Create multilingual localization messsages
 Run the following commands to reflect translation messages.
 
@@ -51,7 +67,7 @@ exit # or press Ctrl + D
 # Edit .po files using your favorite editor (e.g. vim)
 #
 # In the host environment
-docker-compose run --rm backend bash
+docker compose run --rm backend bash
 #
 
 # In the docker environment

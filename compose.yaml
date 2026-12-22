@@ -67,8 +67,8 @@ services:
       - ./backend/src:/opt/app:ro
       - ./backend/bashrc:/opt/home/.bashrc:ro
     logging: *json-logging
-    ports:
-      - "${ASSETMGMT_IP_ADDR?set ASSETMGMT_IP_ADDR in .env}:5053:5053"
+    expose:
+      - "5053"
     depends_on:
       celery:
         condition: service_started
