@@ -1,0 +1,529 @@
+{% extends 'base.html' %}
+{% load utils_extras %}
+{% load i18n %}
+{% load humanize %}
+
+{% block header %}
+<style>
+  .hidden-column {
+    display: none;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+{% include 'breadcrumbs.html' with title=_("Stocks") %}
+<div class="row justify-content-center">
+  <div class="col">
+    <div class="row row-cols-1 g-3">
+      <div class="col">
+        <div class="row row-cols-1 row-cols-md-2 g-2">
+          <div class="col">
+            <button
+              type="button"
+              id="stock-search"
+              class="btn btn-success w-100 custom-boxshadow"
+              data-bs-toggle="modal"
+              data-bs-target="#stock-search-modal"
+            >
+              {% trans "Search stock (Shift + f)" %}
+            </button>
+          </div>
+          <div class="col">
+            <button
+              type="button"
+              class="btn btn-primary w-100 custom-boxshadow px-0 text-nowrap"
+              data-bs-toggle="modal"
+              data-bs-target="#download-stock-modal"
+            >
+              {% trans "Download stock" %}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <p class="fs-4">{% trans "Target headers" %}</p>
+        <select
+          name="headers"
+          id="headers"
+          data-available="{% trans 'Skipped headers' %}"
+          data-selected="{% trans 'Selected headers' %}"
+          data-uptxt="{% trans 'Move selected item up' %}"
+          data-downtxt="{% trans 'Move selected item down' %}"
+        ></select>
+      </div>
+      <div class="col">
+        {% if stocks %}
+        <div class="table-responsive">
+          <table class="table table-hover" id="stock-table">
+            <thead>
+              <tr>
+                <th scope="col" data-name="no">{% trans "No." %}</th>
+                <th scope="col" class="text-nowrap" data-name="code">{% trans "Code" %}</th>
+                <th scope="col" class="text-nowrap" data-name="stock">{% trans "Stock name" %}</th>
+                <th scope="col" class="text-nowrap" data-name="industry">{% trans "Industry" %}</th>
+                <th scope="col" class="text-nowrap" data-name="price">{% trans "Stock price" %}</th>
+                <th scope="col" class="text-nowrap" data-name="dividend">{% trans "Dividend" %}</th>
+                <th scope="col" class="text-nowrap" data-name="yield">{% trans "Dividend yield" %}</th>
+                <th scope="col" class="text-nowrap" data-name="payout_ratio">{% trans "Payout Ratio" %}</th>
+                <th scope="col" class="text-nowrap" data-name="per">{% trans "Price Earnings Ratio" %}</th>
+                <th scope="col" class="text-nowrap" data-name="pbr">{% trans "Price Book-value Ratio" %}</th>
+                <th scope="col" class="text-nowrap" data-name="multpp">{% trans "PER &times; PBR" %}</th>
+                <th scope="col" class="text-nowrap" data-name="eps">{% trans "Earnings Per Share" %}</th>
+                <th scope="col" class="text-nowrap" data-name="bps">{% trans "Book value Per Share" %}</th>
+                <th scope="col" class="text-nowrap" data-name="roe">{% trans "Return On Equity" %}</th>
+                <th scope="col" class="text-nowrap" data-name="er">{% trans "Equity Ratio" %}</th>
+                <th scope="col" class="text-nowrap" data-name="market_cap">{% trans "Market Capitalization (100M)" %}</th>
+                <th scope="col" class="text-nowrap" data-name="operating_cashflow">{% trans "Operating Cashflow (100M)" %}</th>
+              </tr>
+            </thead>
+            <tbody class="table-group-divider">
+              {% for instance in stocks %}
+              <tr>
+                <td scope="row">{{ page_obj.start_index|add:forloop.counter0 }}</td>
+                <td data-type="code">{{ instance.code }}</td>
+                <td data-type="name"><a href="https://irbank.net/{{ instance.code }}" target="_blank" rel="noopener" class="text-primary link-underline-primary">{{ instance.get_name }}</a></td>
+                <td data-type="industry">{{ instance.industry }}</td>
+                <td data-type="price" {% if instance.price|is_negative %}class="text-danger"{% endif %}>{{ instance.price|intcomma }}</td>
+                <td data-type="dividend">{{ instance.dividend|intcomma }}</td>
+                <td data-type="yield">{{ instance.div_yield|floatformat:2 }}&#37;</td>
+                <td data-type="payout_ratio">{{ instance.payout_ratio|floatformat:2 }}&#37;</td>
+                <td data-type="per">{{ instance.per }}</td>
+                <td data-type="pbr">{{ instance.pbr }}</td>
+                <td data-type="multi">{{ instance.multi_pp|floatformat:2 }}</td>
+                <td data-type="eps" {% if instance.eps|is_negative %}class="text-danger"{% endif %}>{{ instance.eps|intcomma }}</td>
+                <td data-type="bps" {% if instance.bps|is_negative %}class="text-danger"{% endif %}>{{ instance.bps|intcomma }}</td>
+                <td data-type="roe" {% if instance.roe|is_negative %}class="text-danger"{% endif %}>{{ instance.roe }}&#37;</td>
+                <td data-type="er" {% if instance.er|is_negative %}class="text-danger"{% endif %}>{{ instance.er }}&#37;</td>
+                <td data-type="market_cap">{{ instance.market_cap }}</td>
+                <td data-type="operating_cashflow" {% if instance.operating_cashflow|is_negative %}class="text-danger"{% endif %}>{{ instance.operating_cashflow }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <span>{% trans "There is no stocks. Please register them using fixture data." %}</span>
+        {% endif %}
+      </div>
+      <div class="col">
+      {% include "renderer/custom_pagenate.html" with page_obj=page_obj %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{# Search stock modal #}
+<div class="modal fade" id="stock-search-modal" tabindex="-1" aria-labelledby="stock-search-label" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <p class="modal-title h3" id="stock-search-label">{% trans "Seach stock" %}</p>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row row-cols-2 row-cols-lg-4 g-2">
+          <div class="col">
+            <div class="form-floating">
+            {% with field=form.target %}
+              {{ field }}
+              <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+            {% endwith %}
+            </div>
+          </div>
+          <div class="col">
+            <div class="form-floating">
+            {% with field=form.compop %}
+              {{ field }}
+              <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+            {% endwith %}
+            </div>
+          </div>
+          <div class="col">
+            <div class="form-floating">
+            {% with field=form.inputs %}
+              {{ field }}
+              <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+            {% endwith %}
+            </div>
+          </div>
+          <div class="col">
+            <button
+              type="button"
+              id="add-command"
+              class="btn btn-outline-primary w-100 h-100 custom-boxshadow"
+            >
+              {% trans "Add (Enter)" %}
+            </button>
+          </div>
+          <div class="col">
+            <button
+              type="button"
+              id="and-operator"
+              accesskey="a"
+              class="btn btn-outline-success w-100 custom-boxshadow"
+            >
+              {% trans "AND" %}(<u>a</u>)
+            </button>
+          </div>
+          <div class="col">
+            <button
+              type="button"
+              id="or-operator"
+              accesskey="o"
+              class="btn btn-outline-success w-100 custom-boxshadow"
+            >
+              {% trans "OR" %}(<u>o</u>)
+            </button>
+          </div>
+          <div class="col">
+            <button
+              type="button"
+              id="left-bracket"
+              accesskey="l"
+              class="btn btn-outline-success w-100 custom-boxshadow"
+            >
+              {% trans "(" %}<span class="ps-1">(<u>l</u>)</span>
+            </button>
+          </div>
+          <div class="col">
+            <button
+              type="button"
+              id="right-bracket"
+              accesskey="r"
+              class="btn btn-outline-success w-100 custom-boxshadow"
+            >
+              {% trans ")" %}<span class="ps-1">(<u>r</u>)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="row row-cols-1 g-2 w-100">
+          {% if form.errors %}
+          <div class="col text-danger">
+            <p class="h5">{% trans "Errors" %}</p>
+            {{ form.errors }}
+          </div>
+          {% endif %}
+          <div class="col">
+            <form method="GET" id="stock-search-form">
+              <div class="row row-cols-1 g-2 mb-2">
+                <div class="col">
+                  <div class="form-floating">
+                  {% with field=form.condition %}
+                    {{ field }}
+                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                  {% endwith %}
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="input-group">
+                    {% with field=form.ordering %}
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary dropdown-toggle"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      {{ field.label }}
+                    </button>
+                    {{ field }}
+                    {% endwith %}
+                    <button
+                      type="button"
+                      id="delete-ordering-option"
+                      class="btn btn-outline-danger"
+                      data-fieldname="{{ field.id_for_label }}"
+                    >
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="row row-cols-1 row-cols-lg-2 g-2">
+                <div class="col">
+                  <button
+                    type="submit"
+                    class="btn btn-primary w-100 custom-boxshadow"
+                  >
+                    {% trans "Search (Ctrl + Enter)" %}
+                  </button>
+                </div>
+                <div class="col">
+                  <button type="button" class="btn btn-secondary w-100 custom-boxshadow" data-bs-dismiss="modal">
+                    {% trans "Close" %}
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# Download stock modal #}
+<div class="modal fade" id="download-stock-modal" tabindex="-1" aria-labelledby="download-stock-label" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <p class="modal-title h3" id="download-stock-label">{% trans "Download stock" %}</p>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST" action="{% url 'stock:download_stock' %}" id="download-stock-form">
+          {% csrf_token %}
+
+          {{ download_form }}
+        </form>
+      </div>
+      <div class="modal-footer">
+        <div class="mt-1 row row-cols-1 row-cols-md-2 g-2 w-100">
+          <div class="col">
+            <button
+              type="submit"
+              id="download-stock-btn"
+              form="download-stock-form"
+              class="btn btn-primary w-100 custom-boxshadow"
+            >
+              {% trans "Download" %}
+            </button>
+          </div>
+          <div class="col">
+            <button
+              id="close-download-stock-modal"
+              type="button"
+              class="btn btn-secondary w-100 custom-boxshadow"
+              data-bs-dismiss="modal"
+            >
+              {% trans "Close" %}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block bodyjs %}
+{{ block.super }}
+<script>
+(function () {
+  const callbackOrdering = (isDisabled) => {
+    const ordering = document.getElementById('column-ordering');
+    ordering.disabled = isDisabled;
+  };
+  const setupDualListbox = (helper) => {
+    const updateTableHeaders = (defaultIDs) => {
+      const table = document.getElementById('stock-table');
+      const itemStats = (() => {
+        const columns = Array.from(table.rows[0].cells);
+        const elements = document.querySelectorAll('.dual-listbox__selected > li');
+        const ids = defaultIDs.concat(Array.from(elements).map((elem) => elem.dataset.id));
+        const out = columns.map((col) => ids.includes(col.dataset.name));
+
+        return out;
+      })();
+      for (const row of table.rows) {
+        itemStats.forEach((selected, idx) => {
+          const cell = row.cells[idx];
+          // Update classList
+          if (selected) {
+            cell.classList.remove('hidden-column');
+          }
+          else {
+            cell.classList.add('hidden-column');
+          }
+        });
+      }
+    };
+    // Define options
+    const defaultIDs = ['no', 'code', 'stock'];
+    const options = [
+      {value: 'industry',           order:  1, selected: false, text: '{% trans "Industry" %}'},
+      {value: 'price',              order:  2, selected: false, text: '{% trans "Stock price" %}'},
+      {value: 'dividend',           order:  3, selected: false, text: '{% trans "Dividend" %}'},
+      {value: 'yield',              order:  4, selected: false, text: '{% trans "Dividend yield" %}'},
+      {value: 'payout_ratio',       order:  5, selected: false, text: '{% trans "Payout Ratio" %}'},
+      {value: 'per',                order:  6, selected: false, text: '{% trans "Price Earnings Ratio" %}'},
+      {value: 'pbr',                order:  7, selected: false, text: '{% trans "Price Book-value Ratio" %}'},
+      {value: 'multpp',             order:  8, selected: false, text: '{% trans "PER &times; PBR" %}'},
+      {value: 'eps',                order:  9, selected: false, text: '{% trans "Earnings Per Share" %}'},
+      {value: 'bps',                order: 10, selected: false, text: '{% trans "Book value Per Share" %}'},
+      {value: 'roe',                order: 11, selected: false, text: '{% trans "Return On Equity" %}'},
+      {value: 'er',                 order: 12, selected: false, text: '{% trans "Equity Ratio" %}'},
+      {value: 'market_cap',         order: 13, selected: false, text: '{% trans "Market Capitalization (100M)" %}'},
+      {value: 'operating_cashflow', order: 14, selected: false, text: '{% trans "Operating Cashflow (100M)" %}'},
+    ];
+    const dualListbox = helper.createDualListbox('headers', options);
+    const callback = () => updateTableHeaders(defaultIDs);
+    dualListbox.addEventListener('added', callback);
+    dualListbox.addEventListener('removed', callback);
+    dualListbox.add_all_button.addEventListener('click', callback);
+    dualListbox.remove_all_button.addEventListener('click', callback);
+    dualListbox.add_all_button.click();
+  };
+  const setupSearchForm = () => {
+    const removeAllAttrs = (element, ...attrs) => attrs.forEach((_attr) => element.removeAttribute(_attr));
+    const targetColumn = document.getElementById('target-column-name');
+    const compOperator = document.getElementById('comp-operator');
+    const inputData = document.getElementById('input-data');
+    const condition = document.getElementById('condition');
+    const addCmd = document.getElementById('add-command');
+    const deleteBtn = document.getElementById('delete-ordering-option');
+    const operatorValuePair = Object.freeze({
+      'and-operator': ' and ',
+      'or-operator': ' or ',
+      'left-bracket': '(',
+      'right-bracket': ')',
+    });
+    const defaultOperator = compOperator.cloneNode(true);
+    removeAllAttrs(defaultOperator, 'id', 'name');
+
+    // Add modal shown event
+    (() => {
+      const modal = document.getElementById('stock-search-modal');
+      modal.addEventListener('shown.bs.modal', (event) => {
+        targetColumn.focus();
+      });
+    })();
+    // Add change event
+    targetColumn.addEventListener('change', (event) => {
+      const target = event.target;
+      const selectedOption = target.options[target.selectedIndex];
+      const dataType = selectedOption.dataset.type;
+      // Get valid options
+      const validOptions = Array.from(defaultOperator.options).filter((option) => {
+        const _type = option.dataset.type;
+        const ret = (_type === 'both') || (_type === dataType);
+
+        return ret;
+      });
+      // Delete all children
+      while (compOperator.firstChild) {
+        compOperator.removeChild(compOperator.firstChild);
+      }
+      // Add relevant options
+      for (const _option of validOptions) {
+        const element = document.createElement('OPTION');
+        element.setAttribute('value', _option.value);
+        element.setAttribute('data-type', _option.dataset.type);
+        const text = document.createTextNode(_option.textContent);
+        element.appendChild(text);
+        compOperator.appendChild(element);
+      }
+    });
+    // Add key event
+    inputData.addEventListener('keyup', (event) => {
+      if (!event.ctrlKey && (event.key === 'Enter')) {
+        addCmd.click();
+      }
+    });
+    // Add focus event
+    inputData.addEventListener('focusin', (event) => {
+      const selectedOption = targetColumn.options[targetColumn.selectedIndex];
+      const dataType = selectedOption.dataset.type;
+      event.target.type = (dataType === 'number') ? 'number' : 'text';
+    });
+    // Add click event
+    addCmd.addEventListener('click', () => {
+      const _variableName = targetColumn.value;
+      const _compOp = compOperator.value;
+      const _inputVal = inputData.value;
+
+      if (_variableName && _compOp && _inputVal) {
+        const selectedOption = targetColumn.options[targetColumn.selectedIndex];
+        const dataType = selectedOption.dataset.type;
+        const value = (dataType === 'str') ? `"${_inputVal}"` : _inputVal;
+        const command = `${_variableName} ${_compOp} ${value}`;
+        condition.value += command;
+      }
+    });
+    for (const [key, word] of Object.entries(operatorValuePair)) {
+      const element = document.getElementById(key);
+      element.addEventListener('click', () => {
+        const sentence = condition.value;
+        const position = condition.selectionStart;
+        const beforeWord = sentence.substr(0, position);
+        const afterWord = sentence.substr(position, sentence.length);
+        condition.value = beforeWord + word + afterWord;
+        targetColumn.focus();
+      });
+    }
+    deleteBtn.addEventListener('click', (event) => {
+      const fieldName = event.currentTarget.dataset.fieldname;
+      const element = document.getElementById(fieldName);
+      element.value = '';
+    });
+    targetColumn.dispatchEvent(new Event('change'));
+  };
+  // Setup download form
+  const setupDownloadForm = (helper) => {
+    const downloadForm = document.getElementById('download-stock-form');
+    const filenameField = document.getElementById('download-filename');
+    // Add keyup event
+    filenameField.addEventListener('keyup', (event) => {
+      if (!event.ctrlKey && (event.key === 'Enter')) {
+        downloadForm.submit();
+      }
+    });
+    // Add submit event
+    downloadForm.addEventListener('submit', (event) => {
+      const form = event.target;
+      const execDownload = document.getElementById('download-stock-btn');
+      const searchCondition = document.getElementById('condition');
+      const searchOrdering = document.getElementById('column-ordering');
+      const downloadCondition = form.querySelector('#download-condition');
+      const downloadOrdering = form.querySelector('#download-ordering');
+      callbackOrdering(false);
+      downloadCondition.value = searchCondition.value;
+      downloadOrdering.value = searchOrdering.value;
+      callbackOrdering(true);
+      execDownload.disabled = true;
+      // Setup timer
+      helper.setupDownloadStatus('stock_download_status', '{{ is_secure }}', () => {
+        execDownload.disabled = false;
+        const element = document.getElementById('close-download-stock-modal');
+        element.click();
+      });
+    });
+  };
+  // Define initialization function
+  const init = () => {
+    const helper = new HelperMethods();
+    const searchBtn = document.getElementById('stock-search');
+    const searchForm = document.getElementById('stock-search-form');
+    // Setup search form
+    setupSearchForm();
+    // Setup download form
+    setupDownloadForm(helper);
+    // Setup dual listbox
+    setupDualListbox(helper);
+
+    // Add submit event
+    searchForm.addEventListener('submit', (event) => {
+      callbackOrdering(false);
+    });
+    // Add key event
+    document.addEventListener('keyup', (event) => {
+      if (event.key === 'F') { /* F := Shift + f */
+        searchBtn.click();
+      }
+      else if (event.ctrlKey && (event.key === 'Enter')) {
+        searchForm.submit();
+      }
+    });
+    {% if form.errors %}
+    searchBtn.click();
+    {% endif %}
+  };
+  //
+  // Add DOM event
+  //
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+{% endblock %}

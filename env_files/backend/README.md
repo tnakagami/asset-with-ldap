@@ -20,3 +20,18 @@ Create `.env` file by following the table.
 | `DJANGO_AUTH_LDAP_SUPERUSER_GROUP` | Group DN mapped to Django `is_superuser` permission | `CN=ldap-superuser-account,OU=Groups,DC=hogehoge,DC=local,DC=ad` |
 
 Please see [`env.sample`](./env.sample) for details.
+
+## LDAPS Certificate Directory
+Place self-signed or internal CA certificates for LDAPS (`DJANGO_AUTH_LDAP_SERVER_URI`) in `env_files/backend/certs/`.
+
+```bash
+#Example
+./wrapper.sh store-cert 192.168.0.4:636
+```
+
+Keep the directory tracked with `.gitkeep` while excluding certificate files from Git via `.gitignore`:
+
+```gitignore
+env_files/backend/certs/*
+!env_files/backend/certs/.gitkeep
+```

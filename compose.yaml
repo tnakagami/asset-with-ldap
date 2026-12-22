@@ -26,6 +26,7 @@ services:
       DJANGO_TIME_ZONE: ${ASSETMGMT_TZ:-Asia/Tokyo}
     volumes:
       - static-volume:/var/static
+      - ./env_files/backend/certs:/usr/local/share/ca-certificates:ro
       - ./backend/uwsgi.ini:/opt/uwsgi.ini:ro
       - ./backend/bashrc:/opt/home/.bashrc:ro
       - ./backend/src:/opt/app
@@ -66,8 +67,8 @@ services:
       - ./backend/src:/opt/app:ro
       - ./backend/bashrc:/opt/home/.bashrc:ro
     logging: *json-logging
-    ports:
-      - "${ASSETMGMT_IP_ADDR?set ASSETMGMT_IP_ADDR in .env}:5053:5053"
+    expose:
+      - "5053"
     depends_on:
       celery:
         condition: service_started

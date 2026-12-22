@@ -39,6 +39,10 @@ Enabled commands:
   loaddata
     Load yaml data to backend's database
 
+  store-cert <host:port>
+    Collect LDAPS certificate from the target server into env_files/backend/certs/ad-dc.crt
+    (backs up any existing ad-dc.crt to env_files/backend/certs_backup/ before overwriting)
+
   command [-something]
     Execute specific command
     By specifying string with starting a hyphen (e.g., -something), you can give a custom command to backend.
@@ -91,6 +95,7 @@ while [ -n "$1" ]; do
 
     start )
       docker compose up -d
+      docker exec -u root ${_BACKEND_CONTAINER_NAME} update-ca-certificates
 
       shift
       ;;
@@ -171,10 +176,42 @@ while [ -n "$1" ]; do
       ;;
 
     loaddata )
-      docker-compose up -d
-      yaml_file_path='stock/fixtures/${DJANGO_LANGUAGE_CODE}/*.yaml'
-      docker exec ${_BACKEND_CONTAINER_NAME} bash -c "python manage.py loaddata ${yaml_file_path}"
+      docker compose up -d
+      docker exec ${_BACKEND_CONTAINER_NAME} bash -c '${APP_ROOT_PATH}/stock/fixtures/load_yaml.sh'
 
+      shift
+      ;;
+
+    store-cert )
+      if [[ -n "$2" ]]; then
+        addc_server="$2"
+        host=${addc_server%%:*}
+        cert_dir=env_files/backend/certs
+        backup_dir=env_files/backend/backup_certs
+        target_cert=${cert_dir}/ad-dc.crt
+
+        if [[ -e ${target_cert} ]]; then
+          mv ${target_cert} ${backup_dir}/backup.ad-dc.crt.$(date +%Y%m%d-%H%M%S)
+        fi
+        openssl s_client -showcerts -servername ${host} -connect ${addc_server} </dev/null 2>/dev/null | awk '
+          BEGIN {
+            idx = 0;
+          }
+          /BEGIN CERTIFICATE/ {
+            idx++;
+          }
+          idx==1 {
+            print $0;
+          }
+          /END CERTIFICATE/ {
+            if (idx==1) {
+              exit;
+            }
+          }
+        ' > ${target_cert}
+      fi
+
+      shift
       shift
       ;;
 

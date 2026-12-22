@@ -1,10 +1,10 @@
 from celery import Celery
 from celery.schedules import crontab
-from .define_module import setup_default_setting
+from .env import set_default_setting_module
 from django.apps import apps
 
 # Set the default Django settings
-setup_default_setting()
+set_default_setting_module("DJANGO_EXECUTABLE_TYPE")
 # Create Celery application
 app = Celery('config')
 # Setup configure of Celery application

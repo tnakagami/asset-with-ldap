@@ -1,0 +1,1195 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: asset-management 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 22:01+0900\n"
+"PO-Revision-Date:  2025-05-12 14:00+0900\n"
+"Last-Translator: tnakagami\n"
+"Language-Team: language-solo-team\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: templates/403.html:5
+msgid "403 Forbidden"
+msgstr "403 Forbidden"
+
+#: templates/403.html:9
+msgid "You don't have permission to access the requested page."
+msgstr "リクエストページへのアクセスは禁止されています。"
+
+#: templates/404.html:5
+msgid "404 Page Not Found"
+msgstr "404 Page Not Found"
+
+#: templates/404.html:10
+msgid "Requested URL is not found."
+msgstr "リクエストURLは見つかりません。"
+
+#: templates/405.html:5
+msgid "405 Method Not Allowed"
+msgstr "405 Method Not Allowed"
+
+#: templates/405.html:9
+msgid "Requested HTTP Method is not allowd."
+msgstr "リクエストされたHTTP methodは許可されていません。"
+
+#: templates/500.html:5
+msgid "500 Internal Server Error"
+msgstr "500 Internal Server Error"
+
+#: templates/500.html:9
+msgid "Internal Server Error: Please contact the administrator."
+msgstr "内部サーバエラー：管理者に連絡してください。"
+
+#: templates/account/index.html:5
+msgid "Index"
+msgstr "インデックス"
+
+#: templates/account/index.html:11
+msgid "Please login from above link."
+msgstr "上記のリンクからログインしてください。"
+
+#: templates/account/index.html:19 templates/stock/dashboard.html:16
+msgid "Dashboard"
+msgstr "ダッシュボード"
+
+#: templates/account/index.html:20
+msgid "Show your assets."
+msgstr "資産を表示する"
+
+#: templates/account/index.html:29 templates/stock/investment_history.html:15
+msgid "Investment history"
+msgstr "投資実績"
+
+#: templates/account/index.html:30
+msgid "Show your investment history."
+msgstr "投資実績を表示する"
+
+#: templates/account/index.html:39 templates/stock/compare_snapshots.html:186
+msgid "Snapshot list"
+msgstr "スナップショット一覧"
+
+#: templates/account/index.html:40
+msgid "Check/Register/Update/Delete snapshots"
+msgstr "スナップショットの確認/登録/更新/削除"
+
+#: templates/account/index.html:49 templates/stock/compare_snapshots.html:17
+msgid "Compare specific snapshot pair"
+msgstr "特定のスナップショットペアの比較"
+
+#: templates/account/index.html:50
+msgid "Compare snapshot pair selected by user"
+msgstr "ユーザによ理選択されたスナップショットペアの比較"
+
+#: templates/account/index.html:59
+msgid "Cash list"
+msgstr "口座残高一覧"
+
+#: templates/account/index.html:60
+msgid "Check/Register/Update/Delete cashes"
+msgstr "口座残高の確認/登録/更新/削除"
+
+#: templates/account/index.html:69
+msgid "Purchased stock list"
+msgstr "購入済み株式一覧"
+
+#: templates/account/index.html:70
+msgid "Check/Register/Update/Delete purchsed sotcks"
+msgstr "購入済み株式の確認/登録/更新/削除"
+
+#: templates/account/index.html:79
+msgid "Periodic task list for snapshot"
+msgstr "スナップショットに対する定期実行タスク"
+
+#: templates/account/index.html:80
+msgid "Check/Register/Update/Delete periodic tasks for snapshot"
+msgstr "スナップショットに対する定期実行タスクの確認/登録/更新/削除"
+
+#: templates/account/index.html:89
+msgid "Stock screener"
+msgstr "株式銘柄スクリーナー"
+
+#: templates/account/index.html:90
+msgid "Check/Register/Update/Delete stock screening conditions"
+msgstr "スクリーニング条件の確認/登録/更新/削除"
+
+#: templates/account/index.html:99 templates/stock/explanation.html:5
+msgid "Explanation"
+msgstr "用語説明"
+
+#: templates/account/index.html:100
+msgid "Explain terms with relevant to stock."
+msgstr "株式に関する用語を説明する"
+
+#: templates/account/index.html:110
+msgid "Monitoring celery tasks"
+msgstr "Celeryタスクの監視"
+
+#: templates/account/index.html:111
+msgid "Monitor celery tasks using flower."
+msgstr "Flowerを用いてCeleryタスクを監視する"
+
+#: templates/account/login.html:5 templates/account/login.html:21
+#: templates/header.html:73
+msgid "Login"
+msgstr "ログイン"
+
+#: templates/account/login.html:29 templates/stock/cash_form.html:30
+#: templates/stock/periodic_task_for_snapshot_form.html:30
+#: templates/stock/purchased_stock_form.html:55
+#: templates/stock/snapshot_form.html:30
+#: templates/stock/stock_screener_form.html:202
+#: templates/stock/upload_jsonformat_snapshot.html:30
+#: templates/stock/upload_purchased_stock_with_csvformat.html:30
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: templates/account/user_profile.html:6
+msgid "User profile"
+msgstr "ユーザプロフィール"
+
+#: templates/account/user_profile.html:11
+msgid "Summary of user profile"
+msgstr "ユーザプロフィールのサマリ"
+
+#: templates/account/user_profile.html:16
+#: templates/stock/compare_snapshots.html:137
+#: templates/stock/dashboard.html:272 templates/stock/purchased_stocks.html:174
+#: templates/stock/specific_snapshot.html:131
+msgid "Element"
+msgstr "項目"
+
+#: templates/account/user_profile.html:17 templates/stock/dashboard.html:273
+#: templates/stock/purchased_stocks.html:175
+#: templates/stock/specific_snapshot.html:132
+msgid "Value"
+msgstr "値"
+
+#: templates/account/user_profile.html:22
+msgid "Screen name"
+msgstr "表示名"
+
+#: templates/account/user_profile.html:26
+msgid "UID"
+msgstr "ユーザID"
+
+#: templates/account/user_profile.html:30
+msgid "Number of purchased stocks"
+msgstr "購入済み株式数"
+
+#: templates/account/user_profile.html:34
+msgid "Total purchased price"
+msgstr "購入価格の合計"
+
+#: templates/account/user_profile.html:38
+msgid "Total annual dividend"
+msgstr "年間配当金の合計"
+
+#: templates/account/user_profile.html:46
+msgid "Each sector information for purchased stocks"
+msgstr "購入済み株式に対する各セクタの情報"
+
+#: templates/account/user_profile.html:51
+#: templates/stock/compare_snapshots.html:62 templates/stock/dashboard.html:186
+#: templates/stock/dashboard.html:219 templates/stock/dashboard.html:286
+#: templates/stock/purchased_stocks.html:61
+#: templates/stock/purchased_stocks.html:188
+#: templates/stock/screened_stocks.html:49
+#: templates/stock/screened_stocks.html:251
+#: templates/stock/specific_snapshot.html:19
+#: templates/stock/specific_snapshot.html:145 templates/stock/stocks.html:64
+#: templates/stock/stocks.html:346
+msgid "Industry"
+msgstr "株式会社の業種"
+
+#: templates/account/user_profile.html:52
+#: templates/stock/compare_snapshots.html:63 templates/stock/dashboard.html:79
+#: templates/stock/dashboard.html:187 templates/stock/dashboard.html:220
+#: templates/stock/specific_snapshot.html:20
+msgid "Economic trend"
+msgstr "経済動向"
+
+#: templates/account/user_profile.html:53 templates/stock/dashboard.html:221
+msgid "#Target stocks"
+msgstr "該当企業数"
+
+#: templates/account/user_profile.html:54
+#: templates/stock/compare_snapshots.html:159
+#: templates/stock/dashboard.html:188 templates/stock/dashboard.html:222
+#: templates/stock/dashboard.html:294 templates/stock/dashboard.html:609
+#: templates/stock/dashboard.html:627 templates/stock/dashboard.html:645
+#: templates/stock/purchased_stocks.html:196
+#: templates/stock/screened_stocks.html:51
+#: templates/stock/screened_stocks.html:253
+#: templates/stock/specific_snapshot.html:21
+#: templates/stock/specific_snapshot.html:153 templates/stock/stocks.html:66
+#: templates/stock/stocks.html:348
+msgid "Dividend"
+msgstr "配当金"
+
+#: templates/account/user_profile.html:55
+#: templates/stock/compare_snapshots.html:149
+#: templates/stock/dashboard.html:191 templates/stock/dashboard.html:223
+#: templates/stock/investment_history.html:71
+#: templates/stock/investment_history.html:202
+#: templates/stock/specific_snapshot.html:24
+msgid "Purchased price"
+msgstr "購入価格"
+
+#: templates/account/user_profile.html:64 templates/stock/dashboard.html:400
+msgid "Defensive"
+msgstr "ディフェンシブ"
+
+#: templates/account/user_profile.html:66 templates/stock/dashboard.html:400
+msgid "Economically sensitive"
+msgstr "景気敏感"
+
+#: templates/account/user_profile.html:75
+msgid "No purchased stocks found."
+msgstr "購入済み株式が見つかりません。"
+
+#: templates/account/user_profile.html:87
+msgid "Update user profile"
+msgstr "ユーザプロフィールの更新"
+
+#: templates/delete_modal_form.html:7
+msgid "Confirmation of deletion"
+msgstr "削除の確認"
+
+#: templates/delete_modal_form.html:11
+msgid "May I really delete this record?"
+msgstr "本当に、このデータを削除しても良いですか？"
+
+#: templates/delete_modal_form.html:12
+msgid "target"
+msgstr "対象"
+
+#: templates/delete_modal_form.html:20
+msgid "Accept"
+msgstr "許可"
+
+#: templates/delete_modal_form.html:25
+#: templates/stock/compare_snapshots.html:173
+#: templates/stock/compare_snapshots.html:193
+#: templates/stock/dashboard.html:345
+#: templates/stock/purchased_stock_form.html:76
+#: templates/stock/purchased_stocks.html:251
+#: templates/stock/purchased_stocks.html:376
+#: templates/stock/purchased_stocks.html:422
+#: templates/stock/screened_stocks.html:210
+#: templates/stock/specific_snapshot.html:204
+#: templates/stock/stock_screeners.html:116 templates/stock/stocks.html:255
+#: templates/stock/stocks.html:301
+msgid "Close"
+msgstr "閉じる"
+
+#: templates/err_base.html:38
+msgid ""
+"Redirect to the top page after <span id=\"rest-count\">30</span> seconds."
+msgstr "<span id=\"rest-count\">30</span>秒後にトップページに戻ります。"
+
+#: templates/err_base.html:42
+msgid "Back to top page"
+msgstr "トップページに戻る"
+
+#: templates/header.html:8
+msgid "Asset Management"
+msgstr "Asset Management"
+
+#: templates/header.html:59
+msgid "User Profile"
+msgstr "ユーザプロフィール"
+
+#: templates/header.html:67
+msgid "Logout"
+msgstr "ログアウト"
+
+#: templates/stock/cash_form.html:5
+msgid "Register/Update cash"
+msgstr "口座残高の登録/更新"
+
+#: templates/stock/cash_form.html:22
+#: templates/stock/periodic_task_for_snapshot_form.html:22
+#: templates/stock/purchased_stock_form.html:47
+#: templates/stock/snapshot_form.html:22
+#: templates/stock/stock_screener_form.html:194
+msgid "Register/Update"
+msgstr "登録/更新"
+
+#: templates/stock/cashes.html:6
+msgid "Cashes"
+msgstr "口座残高"
+
+#: templates/stock/cashes.html:15
+msgid "Register cash"
+msgstr "口座残高の登録"
+
+#: templates/stock/cashes.html:24 templates/stock/compare_snapshots.html:59
+#: templates/stock/dashboard.html:183 templates/stock/dashboard.html:218
+#: templates/stock/periodic_tasks_for_snapshot.html:36
+#: templates/stock/purchased_stocks.html:58
+#: templates/stock/screened_stocks.html:46 templates/stock/snapshots.html:44
+#: templates/stock/specific_snapshot.html:16
+#: templates/stock/stock_screeners.html:33 templates/stock/stocks.html:61
+msgid "No."
+msgstr "No."
+
+#: templates/stock/cashes.html:25
+msgid "Balance"
+msgstr "口座残高"
+
+#: templates/stock/cashes.html:26
+msgid "Registered date"
+msgstr "登録日"
+
+#: templates/stock/cashes.html:27
+#: templates/stock/periodic_tasks_for_snapshot.html:42
+#: templates/stock/purchased_stocks.html:66 templates/stock/snapshots.html:48
+#: templates/stock/stock_screeners.html:35
+msgid "Operate"
+msgstr "操作"
+
+#: templates/stock/cashes.html:59
+msgid "There is no cashes. Please add the items from the above button."
+msgstr "口座残高の情報がありません。上記のボタンから登録してください。"
+
+#: templates/stock/compare_snapshots.html:27
+msgid "Reference snapshot"
+msgstr "比較元スナップショット（基準）"
+
+#: templates/stock/compare_snapshots.html:29
+#: templates/stock/compare_snapshots.html:38
+msgid "Select"
+msgstr "選択"
+
+#: templates/stock/compare_snapshots.html:36
+msgid "Comparison snapshot"
+msgstr "比較先スナップショット"
+
+#: templates/stock/compare_snapshots.html:43
+msgid "Compare"
+msgstr "比較"
+
+#: templates/stock/compare_snapshots.html:47
+msgid "Note"
+msgstr "メモ"
+
+#: templates/stock/compare_snapshots.html:49
+msgid ""
+"If the difference between element values for reference and comparison "
+"snapshot is positive, then its element value of reference snapshot is "
+"greater than that one."
+msgstr ""
+"もし、比較元スナップショットと比較先スナップショットの要素値の差が正だった場"
+"合、比較元スナップショットの要素値は、比較先スナップショットの要素値よりも大"
+"きい。"
+
+#: templates/stock/compare_snapshots.html:50
+#, python-brace-format
+msgid ""
+"For example, let $r_{p}$ be purchased price of reference snapshot, $c_{p}$ "
+"be same element of comarison one. In this case, the above sentence means $"
+"\\Delta > 0 \\Rightarrow r_{p} > c_{p}$, where $\\Delta$ is the difference "
+"between element values for reference and comparison snapshot."
+msgstr ""
+"例えば、$r_{p}$ を比較元スナップショットの購入価格、$c_{p}$ を比較先スナップ"
+"ショットの購入価格とする。この時、上記は、$\\Delta > 0 \\Rightarrow r_{p} > "
+"c_{p}$ を意味する。ここで、$\\Delta$ は比較元スナップショットと比較先スナップ"
+"ショットの要素値の差を表す。"
+
+#: templates/stock/compare_snapshots.html:60
+#: templates/stock/compare_snapshots.html:122
+#: templates/stock/dashboard.html:184 templates/stock/dashboard.html:278
+#: templates/stock/purchased_stocks.html:59
+#: templates/stock/purchased_stocks.html:180
+#: templates/stock/screened_stocks.html:47
+#: templates/stock/specific_snapshot.html:17
+#: templates/stock/specific_snapshot.html:137 templates/stock/stocks.html:62
+msgid "Code"
+msgstr "株式コード"
+
+#: templates/stock/compare_snapshots.html:61
+#: templates/stock/compare_snapshots.html:128
+#: templates/stock/dashboard.html:185 templates/stock/dashboard.html:282
+#: templates/stock/purchased_stocks.html:60
+#: templates/stock/purchased_stocks.html:184
+#: templates/stock/screened_stocks.html:48
+#: templates/stock/specific_snapshot.html:18
+#: templates/stock/specific_snapshot.html:141 templates/stock/stocks.html:63
+msgid "Stock name"
+msgstr "株式会社名"
+
+#: templates/stock/compare_snapshots.html:64
+msgid "Diff (Count)"
+msgstr "差分（株式数）"
+
+#: templates/stock/compare_snapshots.html:65
+msgid "Diff (Purchased price)"
+msgstr "差分（購入価格）"
+
+#: templates/stock/compare_snapshots.html:66
+msgid "Diff (Current price)"
+msgstr "差分（時価）"
+
+#: templates/stock/compare_snapshots.html:67
+msgid "Diff (Dividend)"
+msgstr "差分（配当金）"
+
+#: templates/stock/compare_snapshots.html:73 templates/stock/dashboard.html:200
+#: templates/stock/specific_snapshot.html:103
+msgid "Total except cash"
+msgstr "現金を除く合計値"
+
+#: templates/stock/compare_snapshots.html:89 templates/stock/dashboard.html:253
+#: templates/stock/investment_history.html:92
+#: templates/stock/periodic_tasks_for_snapshot.html:26
+#: templates/stock/snapshots.html:15
+msgid "Register snapshot"
+msgstr "スナップショットの登録"
+
+#: templates/stock/compare_snapshots.html:115
+#: templates/stock/dashboard.html:264 templates/stock/purchased_stocks.html:166
+#: templates/stock/specific_snapshot.html:123
+msgid "Detail of target stock"
+msgstr "対象銘柄の詳細"
+
+#: templates/stock/compare_snapshots.html:138
+msgid "Reference"
+msgstr "比較元（基準）"
+
+#: templates/stock/compare_snapshots.html:139
+msgid "Comparison"
+msgstr "比較先"
+
+#: templates/stock/compare_snapshots.html:144
+#: templates/stock/dashboard.html:192 templates/stock/purchased_stocks.html:64
+#: templates/stock/specific_snapshot.html:25
+msgid "Count"
+msgstr "株式数"
+
+#: templates/stock/compare_snapshots.html:154
+msgid "Current price"
+msgstr "現在価格"
+
+#: templates/stock/dashboard.html:22
+msgid "Target snapshot"
+msgstr "対象のスナップショット"
+
+#: templates/stock/dashboard.html:28 templates/stock/investment_history.html:32
+msgid "Sort type"
+msgstr "ソート形式"
+
+#: templates/stock/dashboard.html:30 templates/stock/investment_history.html:34
+msgid "Without sorting"
+msgstr "ソートなし"
+
+#: templates/stock/dashboard.html:31
+msgid "Ascending order"
+msgstr "昇順"
+
+#: templates/stock/dashboard.html:32
+msgid "Descending order"
+msgstr "降順"
+
+#: templates/stock/dashboard.html:36
+msgid "Collection type"
+msgstr "集計形式"
+
+#: templates/stock/dashboard.html:38
+msgid "Using purchased price"
+msgstr "購入価格を使用"
+
+#: templates/stock/dashboard.html:39
+msgid "Using past stock price"
+msgstr "当時の株価を使用"
+
+#: templates/stock/dashboard.html:55
+msgid "Portfolio"
+msgstr "ポートフォリオ"
+
+#: templates/stock/dashboard.html:67
+msgid "Sector"
+msgstr "銘柄"
+
+#: templates/stock/dashboard.html:91 templates/stock/dashboard.html:193
+#: templates/stock/dashboard.html:224 templates/stock/dashboard.html:674
+#: templates/stock/investment_history.html:73
+#: templates/stock/purchased_stocks.html:65
+#: templates/stock/specific_snapshot.html:26
+msgid "Diff"
+msgstr "差分"
+
+#: templates/stock/dashboard.html:103
+msgid "Assets"
+msgstr "資産"
+
+#: templates/stock/dashboard.html:178
+msgid "Purchased stock items"
+msgstr "購入済み株式の内訳"
+
+#: templates/stock/dashboard.html:189 templates/stock/dashboard.html:298
+#: templates/stock/investment_history.html:75
+#: templates/stock/purchased_stocks.html:200
+#: templates/stock/screened_stocks.html:52
+#: templates/stock/screened_stocks.html:254
+#: templates/stock/specific_snapshot.html:22
+#: templates/stock/specific_snapshot.html:157 templates/stock/stocks.html:67
+#: templates/stock/stocks.html:349
+msgid "Dividend yield"
+msgstr "配当利回り"
+
+#: templates/stock/dashboard.html:190 templates/stock/dashboard.html:302
+#: templates/stock/purchased_stocks.html:204
+#: templates/stock/screened_stocks.html:53
+#: templates/stock/screened_stocks.html:255
+#: templates/stock/specific_snapshot.html:23
+#: templates/stock/specific_snapshot.html:161 templates/stock/stocks.html:68
+#: templates/stock/stocks.html:350
+msgid "Payout Ratio"
+msgstr "配当性向"
+
+#: templates/stock/dashboard.html:213
+msgid "Owned sector items"
+msgstr "所有銘柄のセクターごとの内訳"
+
+#: templates/stock/dashboard.html:231
+msgid "Total"
+msgstr "合計"
+
+#: templates/stock/dashboard.html:247
+#: templates/stock/investment_history.html:86
+msgid "There is no snapshots. Please add your snapshots in the following link."
+msgstr "スナップショットの情報がありません。下記のリンクから登録してください。"
+
+#: templates/stock/dashboard.html:290 templates/stock/dashboard.html:618
+#: templates/stock/purchased_stocks.html:192
+#: templates/stock/screened_stocks.html:50
+#: templates/stock/screened_stocks.html:252
+#: templates/stock/specific_snapshot.html:149 templates/stock/stocks.html:65
+#: templates/stock/stocks.html:347
+msgid "Stock price"
+msgstr "株価"
+
+#: templates/stock/dashboard.html:306 templates/stock/purchased_stocks.html:208
+#: templates/stock/screened_stocks.html:54
+#: templates/stock/screened_stocks.html:256
+#: templates/stock/specific_snapshot.html:165 templates/stock/stocks.html:69
+#: templates/stock/stocks.html:351
+msgid "Price Earnings Ratio"
+msgstr "株価収益率（PER）"
+
+#: templates/stock/dashboard.html:310 templates/stock/purchased_stocks.html:212
+#: templates/stock/screened_stocks.html:55
+#: templates/stock/screened_stocks.html:257
+#: templates/stock/specific_snapshot.html:169 templates/stock/stocks.html:70
+#: templates/stock/stocks.html:352
+msgid "Price Book-value Ratio"
+msgstr "株価純資産倍率（PBR）"
+
+#: templates/stock/dashboard.html:314 templates/stock/purchased_stocks.html:220
+#: templates/stock/screened_stocks.html:57
+#: templates/stock/screened_stocks.html:259
+#: templates/stock/specific_snapshot.html:173 templates/stock/stocks.html:72
+#: templates/stock/stocks.html:354
+msgid "Earnings Per Share"
+msgstr "1株当たり純利益（EPS）"
+
+#: templates/stock/dashboard.html:318 templates/stock/purchased_stocks.html:224
+#: templates/stock/screened_stocks.html:58
+#: templates/stock/screened_stocks.html:260
+#: templates/stock/specific_snapshot.html:177 templates/stock/stocks.html:73
+#: templates/stock/stocks.html:355
+msgid "Book value Per Share"
+msgstr "1株当たりの純資産（BPS）"
+
+#: templates/stock/dashboard.html:322 templates/stock/purchased_stocks.html:228
+#: templates/stock/screened_stocks.html:59
+#: templates/stock/screened_stocks.html:261
+#: templates/stock/specific_snapshot.html:181 templates/stock/stocks.html:74
+#: templates/stock/stocks.html:356
+msgid "Return On Equity"
+msgstr "自己資本利益率（ROE）"
+
+#: templates/stock/dashboard.html:326 templates/stock/purchased_stocks.html:232
+#: templates/stock/screened_stocks.html:60
+#: templates/stock/screened_stocks.html:262
+#: templates/stock/specific_snapshot.html:185 templates/stock/stocks.html:75
+#: templates/stock/stocks.html:357
+msgid "Equity Ratio"
+msgstr "自己資本比率"
+
+#: templates/stock/dashboard.html:330 templates/stock/purchased_stocks.html:236
+#: templates/stock/screened_stocks.html:61
+#: templates/stock/screened_stocks.html:263
+#: templates/stock/specific_snapshot.html:189 templates/stock/stocks.html:76
+#: templates/stock/stocks.html:358
+msgid "Market Capitalization (100M)"
+msgstr "時価総額（億円）"
+
+#: templates/stock/dashboard.html:334 templates/stock/purchased_stocks.html:240
+#: templates/stock/screened_stocks.html:62
+#: templates/stock/screened_stocks.html:264
+#: templates/stock/specific_snapshot.html:193 templates/stock/stocks.html:77
+#: templates/stock/stocks.html:359
+msgid "Operating Cashflow (100M)"
+msgstr "営業CF（億円）"
+
+#: templates/stock/dashboard.html:508
+#: templates/stock/investment_history.html:76
+msgid "Cash"
+msgstr "口座残高"
+
+#: templates/stock/dashboard.html:605
+msgid "Portfolio (dividend)"
+msgstr "ポートフォリオ（配当金）"
+
+#: templates/stock/dashboard.html:614
+msgid "Portfolio (price)"
+msgstr "ポートフォリオ（価格）"
+
+#: templates/stock/dashboard.html:623
+msgid "Sector distribution (dividend)"
+msgstr "銘柄分布（配当金）"
+
+#: templates/stock/dashboard.html:632
+msgid "Sector distribution (price)"
+msgstr "銘柄分布（価格）"
+
+#: templates/stock/dashboard.html:636 templates/stock/dashboard.html:659
+msgid "Price"
+msgstr "価格"
+
+#: templates/stock/dashboard.html:641
+msgid "Economic trend (dividend)"
+msgstr "経済動向（配当金）"
+
+#: templates/stock/dashboard.html:655
+msgid "Economic trend (price)"
+msgstr "経済動向（価格）"
+
+#: templates/stock/dashboard.html:669
+msgid "Difference between stock price and purchased price"
+msgstr "株価と購入済み価格の差分"
+
+#: templates/stock/explanation.html:12
+msgid "Item"
+msgstr "項目"
+
+#: templates/stock/explanation.html:13
+msgid "Detail"
+msgstr "詳細"
+
+#: templates/stock/explanation.html:18
+msgid "Price Earnings Ratio (PER)"
+msgstr "株価収益率（PER）"
+
+#: templates/stock/explanation.html:20
+msgid "Indicates up to what multiple of earning per share the stock is bought."
+msgstr "株価が1株当たり利益の何倍まで買われているかを表す。"
+
+#: templates/stock/explanation.html:21
+msgid ""
+"A high PER indicates that the stock is overvalued, while a low PER indicates "
+"that the stock is undervalued."
+msgstr "PERが高ければ株価は割高、PERが低ければ株価は割安と判断される。"
+
+#: templates/stock/explanation.html:25
+msgid "Price Book-value Ratio (PBR)"
+msgstr "株価純資産倍率（PBR）"
+
+#: templates/stock/explanation.html:27
+msgid "The ratio of the stock price to the value of the company's assets."
+msgstr "株価が企業の持つ資産価値の何倍まで買われているかを表す。"
+
+#: templates/stock/explanation.html:28
+msgid ""
+"A high PER indicates that the stock is overvalued relative to net assets, "
+"while a low PER indicates that the stock is undervalued relative to net "
+"assets."
+msgstr ""
+"この値が高いと純資産に比べて株価が高く買われているということであり、逆に低い"
+"と 純資産に比べて株価が割安ということになる。"
+
+#: templates/stock/explanation.html:32
+msgid "Earnings Per Share (EPS)"
+msgstr "1株当たり純利益（EPS）"
+
+#: templates/stock/explanation.html:34
+msgid ""
+"This is the portion of a company's profit allocated to each outstanding "
+"share of common stock, serving as a profitability indicator."
+msgstr ""
+"これは、企業の利益のうち、発行済み普通株式1株あたりに配分される部分であり、収"
+"益性の指標となる。"
+
+#: templates/stock/explanation.html:38
+msgid "Book value Per Share (BPS)"
+msgstr "1株当たりの純資産（BPS）"
+
+#: templates/stock/explanation.html:40
+msgid ""
+"This is the per-share value of equity on an accrual accounting basis that "
+"belongs to the common shareholders of a company."
+msgstr "企業の普通株主に帰属する、発生主義会計ベースの1株当たりの資本価値。"
+
+#: templates/stock/explanation.html:44
+msgid "Return On Equity (ROE)"
+msgstr "自己資本利益率（ROE）"
+
+#: templates/stock/explanation.html:46
+msgid ""
+"A quantification of how much profit a company has made with the money "
+"invested by its shareholders."
+msgstr ""
+"株主が出資したお金を元手に、企業がどれだけの利益を上げたのかを数値化したも"
+"の。"
+
+#: templates/stock/explanation.html:47
+msgid ""
+"In other words, it is a financial indicator that shows how efficiently the "
+"company is earning money."
+msgstr ""
+"言い換えると、「企業がどれぐらい効率良くお金を稼いでいるか」を示す財務指標で"
+"ある。"
+
+#: templates/stock/investment_history.html:21
+msgid "Target snapshots"
+msgstr "対象のスナップショット一覧"
+
+#: templates/stock/investment_history.html:25
+msgid "All snapshots"
+msgstr "すべてのスナップショット"
+
+#: templates/stock/investment_history.html:26
+msgid "Selected snapshots"
+msgstr "選択済みのスナップショット"
+
+#: templates/stock/investment_history.html:27
+#: templates/stock/screened_stocks.html:36 templates/stock/stocks.html:51
+msgid "Move selected item up"
+msgstr "選択済みアイテムを上に移動"
+
+#: templates/stock/investment_history.html:28
+#: templates/stock/screened_stocks.html:37 templates/stock/stocks.html:52
+msgid "Move selected item down"
+msgstr "選択済みアイテムを下に移動"
+
+#: templates/stock/investment_history.html:35
+msgid "Priority (ASC)"
+msgstr "優先度（昇順）"
+
+#: templates/stock/investment_history.html:36
+msgid "Priority (DESC)"
+msgstr "優先度（降順）"
+
+#: templates/stock/investment_history.html:37
+msgid "Start date (ASC)"
+msgstr "集計開始日（昇順）"
+
+#: templates/stock/investment_history.html:38
+msgid "Start date (DESC)"
+msgstr "集計開始日（降順）"
+
+#: templates/stock/investment_history.html:39
+msgid "End date (ASC)"
+msgstr "集計終了日（昇順）"
+
+#: templates/stock/investment_history.html:40
+msgid "End date (DESC)"
+msgstr "集計終了日（降順）"
+
+#: templates/stock/investment_history.html:49
+msgid "Update graph"
+msgstr "グラフ更新"
+
+#: templates/stock/investment_history.html:55
+msgid "Histories"
+msgstr "投資実績一覧"
+
+#: templates/stock/investment_history.html:68 templates/stock/snapshots.html:45
+#: templates/stock/stock_screeners.html:34
+msgid "Title"
+msgstr "タイトル"
+
+#: templates/stock/investment_history.html:69
+msgid "#Stocks"
+msgstr "銘柄数"
+
+#: templates/stock/investment_history.html:70
+msgid "Total counts"
+msgstr "総株式数"
+
+#: templates/stock/investment_history.html:72
+#: templates/stock/investment_history.html:206
+msgid "Evaluated price"
+msgstr "評価額"
+
+#: templates/stock/investment_history.html:74
+#: templates/stock/investment_history.html:215
+msgid "Dividend (per year)"
+msgstr "配当金（年間）"
+
+#: templates/stock/investment_history.html:199
+msgid "Portfolio history"
+msgstr "評価額の実績"
+
+#: templates/stock/investment_history.html:212
+msgid "Dividend history (per year)"
+msgstr "配当金の実績（年間）"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:5
+msgid "Register/Update periodic task for snapshot"
+msgstr "スナップショットに対する定期実行タスクの登録/更新"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:47
+msgid "Hour"
+msgstr "時"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:55
+msgid "Minute"
+msgstr "分"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:61
+msgid "Sunday"
+msgstr "日曜日"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:62
+msgid "Monday"
+msgstr "月曜日"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:63
+msgid "Tuesday"
+msgstr "火曜日"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:64
+msgid "Wednesday"
+msgstr "水曜日"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:65
+msgid "Thursday"
+msgstr "木曜日"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:66
+msgid "Friday"
+msgstr "金曜日"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:67
+msgid "Saturday"
+msgstr "土曜日"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:68
+msgid "Weekday"
+msgstr "平日"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:69
+msgid "Weekend"
+msgstr "休日"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:71
+msgid "Day of week"
+msgstr "毎週の実行タイミング"
+
+#: templates/stock/periodic_task_for_snapshot_form.html:79
+msgid "Day of month"
+msgstr "毎月の実行タイミング"
+
+#: templates/stock/periodic_tasks_for_snapshot.html:6
+msgid "Periodic tasks for snapshot"
+msgstr "スナップショットに対する定期実行タスク"
+
+#: templates/stock/periodic_tasks_for_snapshot.html:17
+msgid "Register periodic task for snapshot"
+msgstr "スナップショットに対する定期実行タスクの登録"
+
+#: templates/stock/periodic_tasks_for_snapshot.html:37
+msgid "Task name"
+msgstr "タスク名"
+
+#: templates/stock/periodic_tasks_for_snapshot.html:38
+msgid "Snapshot name"
+msgstr "スナップショットの名称"
+
+#: templates/stock/periodic_tasks_for_snapshot.html:39
+msgid "Schedule"
+msgstr "スケジュール"
+
+#: templates/stock/periodic_tasks_for_snapshot.html:40
+msgid "Total run count"
+msgstr "総実行回数"
+
+#: templates/stock/periodic_tasks_for_snapshot.html:41
+msgid "Enabled/Disabled"
+msgstr "有効/無効"
+
+#: templates/stock/periodic_tasks_for_snapshot.html:58
+#: templates/stock/periodic_tasks_for_snapshot.html:75
+msgid "Enabled"
+msgstr "有効"
+
+#: templates/stock/periodic_tasks_for_snapshot.html:60
+#: templates/stock/periodic_tasks_for_snapshot.html:75
+msgid "Disabled"
+msgstr "無効"
+
+#: templates/stock/periodic_tasks_for_snapshot.html:87
+msgid ""
+"There is no periodic tasks for snapshot. Please add the tasks from the above "
+"button."
+msgstr ""
+"スナップショットに対する定期実行タスクの情報がありません。上記のボタンから登"
+"録してください。"
+
+#: templates/stock/periodic_tasks_for_snapshot.html:89
+msgid "There is no snapshots. Please add the snapshots from the above button."
+msgstr ""
+"スナップショットの情報がありません。上記のボタンからデータを登録してくださ"
+"い。"
+
+#: templates/stock/purchased_stock_form.html:15
+msgid "Register/Update purchsed stock"
+msgstr "購入済み株式の登録/更新"
+
+#: templates/stock/purchased_stock_form.html:35
+msgid "Stock list (Shift + f)"
+msgstr "銘柄リスト（Shift + f）"
+
+#: templates/stock/purchased_stock_form.html:69
+msgid "Stock helper"
+msgstr "株式検索の補助機能"
+
+#: templates/stock/purchased_stock_form.html:106
+msgid "Please select an option."
+msgstr "企業を選択"
+
+#: templates/stock/purchased_stocks.html:7
+msgid "Purchased stocks"
+msgstr "購入済み株式"
+
+#: templates/stock/purchased_stocks.html:18
+msgid "Register purchased stock"
+msgstr "購入済み株式の登録"
+
+#: templates/stock/purchased_stocks.html:29
+msgid "Search purchased stock (Shift + f)"
+msgstr "購入済み株式検索（Shift + f）"
+
+#: templates/stock/purchased_stocks.html:37
+msgid "Upload purchased stocks as CSV"
+msgstr "CSV形式で購入済み株式をアップロード"
+
+#: templates/stock/purchased_stocks.html:47
+msgid "Download purchased stock as CSV"
+msgstr "CSV形式で購入済み株式をダウンロード"
+
+#: templates/stock/purchased_stocks.html:62
+msgid "Trade date"
+msgstr "取引日"
+
+#: templates/stock/purchased_stocks.html:63
+msgid "Average trade price"
+msgstr "平均取引価格"
+
+#: templates/stock/purchased_stocks.html:151
+msgid ""
+"There is no purchased stocks. Please add the items from the above button."
+msgstr "購入済み株式の情報がありません。下記のボタンから登録してください。"
+
+#: templates/stock/purchased_stocks.html:216
+#: templates/stock/screened_stocks.html:56
+#: templates/stock/screened_stocks.html:258 templates/stock/stocks.html:71
+#: templates/stock/stocks.html:353
+msgid "PER &times; PBR"
+msgstr "PER &times; PBR"
+
+#: templates/stock/purchased_stocks.html:265
+msgid "Seach purchased stock"
+msgstr "購入済み株式の検索"
+
+#: templates/stock/purchased_stocks.html:300 templates/stock/stocks.html:156
+msgid "Add (Enter)"
+msgstr "追加 (Enter)"
+
+#: templates/stock/purchased_stocks.html:310
+#: templates/stock/stock_screener_form.html:92 templates/stock/stocks.html:166
+msgid "AND"
+msgstr "AND"
+
+#: templates/stock/purchased_stocks.html:320
+#: templates/stock/stock_screener_form.html:102 templates/stock/stocks.html:176
+msgid "OR"
+msgstr "OR"
+
+#: templates/stock/purchased_stocks.html:330
+#: templates/stock/stock_screener_form.html:112 templates/stock/stocks.html:186
+msgid "("
+msgstr "("
+
+#: templates/stock/purchased_stocks.html:340
+#: templates/stock/stock_screener_form.html:122 templates/stock/stocks.html:196
+msgid ")"
+msgstr ")"
+
+#: templates/stock/purchased_stocks.html:349
+#: templates/stock/stock_screener_form.html:17 templates/stock/stocks.html:205
+msgid "Errors"
+msgstr "エラー"
+
+#: templates/stock/purchased_stocks.html:371 templates/stock/stocks.html:250
+msgid "Search (Ctrl + Enter)"
+msgstr "検索 (Ctrl + Enter)"
+
+#: templates/stock/purchased_stocks.html:393
+msgid "Download purchased stock"
+msgstr "購入済み株式をダウンロード"
+
+#: templates/stock/purchased_stocks.html:412
+#: templates/stock/screened_stocks.html:200 templates/stock/stocks.html:291
+msgid "Download"
+msgstr "ダウンロード"
+
+#: templates/stock/screened_stocks.html:26
+#: templates/stock/screened_stocks.html:181 templates/stock/stocks.html:39
+#: templates/stock/stocks.html:272
+msgid "Download stock"
+msgstr "銘柄一覧ダウンロード"
+
+#: templates/stock/screened_stocks.html:30 templates/stock/stocks.html:45
+msgid "Target headers"
+msgstr "対象のヘッダ"
+
+#: templates/stock/screened_stocks.html:34 templates/stock/stocks.html:49
+msgid "Skipped headers"
+msgstr "除外済みのヘッダ"
+
+#: templates/stock/screened_stocks.html:35 templates/stock/stocks.html:50
+msgid "Selected headers"
+msgstr "選択済みのヘッダ"
+
+#: templates/stock/screened_stocks.html:169
+msgid "There is no stocks. Please check the screening conditions."
+msgstr "株式の情報がありません。スクリーニング条件を確認してください。"
+
+#: templates/stock/snapshot_form.html:5
+msgid "Register/Update snapshot"
+msgstr "スナップショットの登録/更新"
+
+#: templates/stock/snapshots.html:6
+msgid "Snapshots"
+msgstr "スナップショット"
+
+#: templates/stock/snapshots.html:23
+#: templates/stock/upload_jsonformat_snapshot.html:5
+msgid "Upload snapshot (JSON format)"
+msgstr "スナップショットのアップロード（JSON形式）"
+
+#: templates/stock/snapshots.html:46
+msgid "Start date"
+msgstr "集計開始日"
+
+#: templates/stock/snapshots.html:47
+msgid "End date"
+msgstr "集計終了日"
+
+#: templates/stock/snapshots.html:69
+msgid "Download as CSV"
+msgstr "CSV形式でダウンロード"
+
+#: templates/stock/snapshots.html:78
+msgid "Download as JSON"
+msgstr "JSON形式でダウンロード"
+
+#: templates/stock/snapshots.html:106
+msgid "There is no snapshots. Please add the items from the above button."
+msgstr "スナップショットの情報がありません。上記のボタンから登録してください。"
+
+#: templates/stock/stock_screener_form.html:5
+msgid "Register/Update stock screener"
+msgstr "株式スクリーナーの登録/更新"
+
+#: templates/stock/stock_screener_form.html:48
+#: templates/stock/stock_screeners.html:100
+msgid "Screening condition"
+msgstr "株式スクリーニング条件"
+
+#: templates/stock/stock_screener_form.html:82
+msgid "Add (Ctrl + Enter)"
+msgstr "追加 (Ctrl + Enter)"
+
+#: templates/stock/stock_screener_form.html:140
+#: templates/stock/stock_screeners.html:106
+msgid "Ordering"
+msgstr "並び順"
+
+#: templates/stock/stock_screeners.html:6
+msgid "Stock screeners"
+msgstr "株式スクリーナー"
+
+#: templates/stock/stock_screeners.html:15
+msgid "Register stock screener"
+msgstr "株式スクリーナーの登録"
+
+#: templates/stock/stock_screeners.html:22
+msgid "All stock list"
+msgstr "すべての株式リスト"
+
+#: templates/stock/stock_screeners.html:78
+msgid ""
+"There is no stock screeners. Please add the items from the above button."
+msgstr "株式スクリーナーの情報がありません。上記のボタンから登録してください。"
+
+#: templates/stock/stock_screeners.html:93
+msgid "Detail of screening condition and ordering"
+msgstr "株式スクリーニング条件と並び順の詳細"
+
+#: templates/stock/stocks.html:15
+msgid "Stocks"
+msgstr "株価一覧"
+
+#: templates/stock/stocks.html:29
+msgid "Search stock (Shift + f)"
+msgstr "銘柄検索（Shift + f）"
+
+#: templates/stock/stocks.html:106
+msgid "There is no stocks. Please register them using fixture data."
+msgstr "株式の情報がありません。fixtureデータを使って追加してください。"
+
+#: templates/stock/stocks.html:121
+msgid "Seach stock"
+msgstr "銘柄検索"
+
+#: templates/stock/upload_jsonformat_snapshot.html:22
+#: templates/stock/upload_purchased_stock_with_csvformat.html:22
+msgid "Upload"
+msgstr "アップロード"
+
+#: templates/stock/upload_purchased_stock_with_csvformat.html:5
+msgid "Upload purchased stock (CSV format)"
+msgstr "購入済み株式のアップロード（CSV形式）"
+
+#: templates/stock/upload_purchased_stock_with_csvformat.html:43
+msgid "About CSV file format"
+msgstr "CSVファイル形式について"
+
+#: templates/stock/upload_purchased_stock_with_csvformat.html:48
+msgid "CSV file must be satisfied with the following format."
+msgstr "CSVファイルは以下の形式を満たす必要があります。"
+
+#: templates/stock/upload_purchased_stock_with_csvformat.html:49
+msgid "However, the header may be omitted if necessary."
+msgstr "一方で、必要に応じて、ヘッダは省略可能です。"
+
+#: templates/stock/upload_purchased_stock_with_csvformat.html:71
+msgid "CSV format as Excel style"
+msgstr "ExcelスタイルのCSV形式"
+
+#~ msgid "Update"
+#~ msgstr "更新"
