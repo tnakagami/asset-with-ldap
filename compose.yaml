@@ -67,8 +67,8 @@ services:
       - ./backend/src:/opt/app:ro
       - ./backend/bashrc:/opt/home/.bashrc:ro
     logging: *json-logging
-    expose:
-      - "5053"
+    ports:
+      - "${ASSETMGMT_IP_ADDR?set ASSETMGMT_IP_ADDR in .env}:5053:5053"
     depends_on:
       celery:
         condition: service_started
@@ -152,12 +152,6 @@ services:
 networks:
   backend-link:
     name: backend-asset-management
-    driver: bridge
-    ipam:
-      driver: default
-      config:
-        - subnet: 172.30.18.0/24
-          gateway: 172.30.18.1
 
 volumes:
   static-volume:

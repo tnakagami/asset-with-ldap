@@ -56,7 +56,6 @@ INSTALLED_APPS = [
     'django.forms',
     'django_celery_results',
     'django_celery_beat',
-    'revproxy',
     # apps
     'account',
     'stock',
@@ -64,7 +63,6 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',

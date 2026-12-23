@@ -16,15 +16,11 @@ Including another URLconf
 """
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
-from django.urls import path, include, re_path
-from django.views.generic import RedirectView
-from revproxy.views import ProxyView
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('i18n/', include('django.conf.urls.i18n')),
-    re_path(r"^flower$", RedirectView.as_view(url="/flower/", permanent=False)),
-    re_path(r"^(?P<path>flower/.*)$", ProxyView.as_view(upstream="http://flower:5053")),
 ]
 urlpatterns += i18n_patterns(
     path('', include('account.urls')),
