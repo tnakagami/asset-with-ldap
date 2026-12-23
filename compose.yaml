@@ -152,12 +152,6 @@ services:
 networks:
   backend-link:
     name: backend-asset-management
-    driver: bridge
-    ipam:
-      driver: default
-      config:
-        - subnet: 172.30.18.0/24
-          gateway: 172.30.18.1
 
 volumes:
   static-volume:

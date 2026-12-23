@@ -56,7 +56,6 @@ INSTALLED_APPS = [
     'django.forms',
     'django_celery_results',
     'django_celery_beat',
-    'revproxy',
     # apps
     'account',
     'stock',
