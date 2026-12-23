@@ -88,7 +88,7 @@ msgstr "特定のスナップショットペアの比較"
 
 #: templates/account/index.html:50
 msgid "Compare snapshot pair selected by user"
-msgstr "ユーザによ理選択されたスナップショットペアの比較"
+msgstr "ユーザにより選択されたスナップショットペアの比較"
 
 #: templates/account/index.html:59
 msgid "Cash list"
